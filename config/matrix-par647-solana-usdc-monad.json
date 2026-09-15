@@ -1,0 +1,22 @@
+{
+  "quoteActors": {
+    "evm": "0xE9193e07d550993ee89D77C3f850AccD79c660D8",
+    "svm": "GuceBXVxbuZBpjUzTbK6WE63BETu64gKCR7axEXs6yCR"
+  },
+  "pairs": [
+    {
+      "id": "PAR-647-SOLANA-USDC-MONAD",
+      "label": "PAR-647 Solana USDC -> Monad USDC (CCTP fallback)",
+      "path": "no-swap",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 143,
+      "inputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "outputToken": "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50,
+      "expectedClaimant": "2SzFtTTGjtVWkAnqjdRXGCLyBohNz6fnwsT7NBtAPB6c"
+    }
+  ]
+}
