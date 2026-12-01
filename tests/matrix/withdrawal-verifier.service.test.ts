@@ -31,6 +31,7 @@ const VAULT = '0x00000000000000000000000000000000000000e5' as EvmAddress;
 const EVM_NATIVE = '0x0000000000000000000000000000000000000000';
 const ERC20_REWARD = '0x00000000000000000000000000000000000000f6' as EvmAddress;
 const SVM_NATIVE = '11111111111111111111111111111111';
+const SVM_USDC = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
 const SVM_PORTAL = new PublicKey('8H7qa6zZ1qpTxdSXRh6H619G5a99KJafKzDrkdgWb8mX');
 const SVM_CLAIMANT = Keypair.fromSeed(new Uint8Array(32).fill(9)).publicKey;
 const SVM_VAULT = calculateVaultPDA(INTENT_HASH, SVM_PORTAL);
@@ -340,6 +341,70 @@ describe('WithdrawalVerifierService SVM native rewards', () => {
       service.verify(solanaChain, INTENT_HASH, 'svm-signature', SVM_NATIVE)
     ).resolves.toEqual({
       error: `native intent vault ${SVM_VAULT.toBase58()} not in settlement tx`,
+    });
+  });
+});
+
+describe('WithdrawalVerifierService SVM SPL rewards', () => {
+  beforeEach(() => jest.restoreAllMocks());
+
+  it('verifies an atomic swap from the intent-vault debit when the claimant spends the reward', async () => {
+    const tx = svmTransaction();
+    tx.meta.preTokenBalances = [
+      {
+        mint: SVM_USDC,
+        owner: SVM_VAULT.toBase58(),
+        uiTokenAmount: { amount: '100000' },
+      },
+    ] as never;
+    tx.meta.postTokenBalances = [
+      {
+        mint: SVM_USDC,
+        owner: SVM_VAULT.toBase58(),
+        uiTokenAmount: { amount: '0' },
+      },
+    ] as never;
+    jest.spyOn(Connection.prototype, 'getTransaction').mockResolvedValue(tx as never);
+    jest.spyOn(Connection.prototype, 'getAccountInfo').mockResolvedValue({} as never);
+    const service = new WithdrawalVerifierService({
+      getUrl: jest.fn().mockReturnValue(solanaChain.rpcUrl),
+    } as never);
+
+    await expect(
+      service.verify(solanaChain, INTENT_HASH, 'svm-signature', SVM_USDC)
+    ).resolves.toEqual({
+      withdrawnAmount: 100_000n,
+      claimant: SVM_CLAIMANT.toBase58(),
+      claimedMarkerPresent: true,
+    });
+  });
+
+  it('rejects an event and marker when the intent vault did not fund the swap', async () => {
+    const tx = svmTransaction();
+    tx.meta.preTokenBalances = [
+      {
+        mint: SVM_USDC,
+        owner: SVM_VAULT.toBase58(),
+        uiTokenAmount: { amount: '100000' },
+      },
+    ] as never;
+    tx.meta.postTokenBalances = [
+      {
+        mint: SVM_USDC,
+        owner: SVM_VAULT.toBase58(),
+        uiTokenAmount: { amount: '100000' },
+      },
+    ] as never;
+    jest.spyOn(Connection.prototype, 'getTransaction').mockResolvedValue(tx as never);
+    jest.spyOn(Connection.prototype, 'getAccountInfo').mockResolvedValue({} as never);
+    const service = new WithdrawalVerifierService({
+      getUrl: jest.fn().mockReturnValue(solanaChain.rpcUrl),
+    } as never);
+
+    await expect(
+      service.verify(solanaChain, INTENT_HASH, 'svm-signature', SVM_USDC)
+    ).resolves.toEqual({
+      error: `intent vault ${SVM_VAULT.toBase58()} did not decrease reward mint ${SVM_USDC}`,
     });
   });
 });

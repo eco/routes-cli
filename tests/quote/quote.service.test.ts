@@ -68,6 +68,7 @@ describe('QuoteService diagnostics', () => {
                 encodedRoute: '0x01',
                 deadline: 1,
                 destinationAmount: '1',
+                minimumDestinationAmount: '0',
                 destinationChainID: 42161,
               },
             },
@@ -82,6 +83,7 @@ describe('QuoteService diagnostics', () => {
 
     expect(quote.solverId).toBe('yellow');
     expect(quote.quoteId).toBe('quote-1');
+    expect(quote.minimumDestinationAmount).toBe('0');
     expect(quote.elapsedMs).toEqual(expect.any(Number));
   });
 
@@ -109,6 +111,68 @@ describe('QuoteService diagnostics', () => {
       funder: REQUEST.funder,
       refundRecipient: REQUEST.funder,
       recipient: destinationRecipient,
+    });
+  });
+
+  it('maps the collapsed v1 request and preserves the response', async () => {
+    const raw = {
+      id: 'quote:v1-test',
+      source: { chainId: 8453, amount: REQUEST.amount.toString() },
+      destination: { chainId: 42161, amount: '290000000', minAmountOut: '287100000' },
+      solver: { id: '0x0000000000000000000000000000000000000004' },
+      expiresAt: 1_800_000_000,
+      execution: {
+        encodedRoute: '0x01',
+        intent: {
+          route: {
+            deadline: 1_800_000_100,
+            portal: '0x0000000000000000000000000000000000000001',
+          },
+          reward: {
+            deadline: 1_800_000_200,
+            prover: '0x0000000000000000000000000000000000000003',
+          },
+        },
+      },
+    };
+    const fetchMock = jest.spyOn(global, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: jest.fn().mockResolvedValue(raw),
+    } as unknown as Response);
+
+    const quote = await service({
+      url: 'https://api.stag.eco.com/v1/quotes',
+      type: 'v1',
+      apiKey: 'test-only',
+    }).getQuote({ ...REQUEST, slippageBps: 100 });
+
+    const init = fetchMock.mock.calls[0][1] as RequestInit;
+    expect(JSON.parse(String(init.body))).toEqual({
+      swapType: 'exact-in',
+      source: {
+        chainId: 8453,
+        token: REQUEST.rewardToken,
+        amount: REQUEST.amount.toString(),
+      },
+      destination: {
+        chainId: 42161,
+        token: REQUEST.routeToken,
+        recipient: REQUEST.recipient,
+      },
+      funder: REQUEST.funder,
+      refundRecipient: REQUEST.funder,
+      slippage: 0.01,
+      dappId: 'a2a-production-matrix',
+    });
+    expect(init.headers).toMatchObject({ 'x-api-key': 'test-only' });
+    expect(quote).toMatchObject({
+      quoteId: 'quote:v1-test',
+      solverId: raw.solver.id,
+      destinationAmount: '290000000',
+      minimumDestinationAmount: '287100000',
+      deadline: 1_800_000_200,
+      rawResponse: raw,
     });
   });
 });

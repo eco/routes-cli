@@ -1,3 +1,5 @@
+import { createHmac } from 'crypto';
+
 import { Injectable } from '@nestjs/common';
 
 import { Address } from 'viem';
@@ -27,6 +29,7 @@ export interface QuoteResult {
   prover: Address;
   deadline: number;
   destinationAmount: string;
+  minimumDestinationAmount?: string;
   estimatedFulfillTimeSec?: number;
   intentExecutionType?: 'SELF_PUBLISH' | 'GASLESS';
   destinationPortalAddress: Address;
@@ -34,6 +37,7 @@ export interface QuoteResult {
   receivedAt: number; // Unix ms — when the CLI received the quote response
   quoteId?: string; // Present for gateway (server) and solver-v2 (client-generated) shapes
   solverId?: string; // Present when the gateway identifies the responding solver
+  rawResponse?: unknown; // Persisted by quote-only matrix runs for exact evidence.
   elapsedMs: number;
 }
 
@@ -59,6 +63,7 @@ interface SolverV2QuoteData {
   destinationToken: string;
   sourceAmount: string;
   destinationAmount: string;
+  minimumDestinationAmount?: string;
   funder: string;
   refundRecipient: string;
   recipient: string;
@@ -77,6 +82,7 @@ interface QuoteServiceV3Data {
   encodedRoute: string;
   deadline: number;
   destinationAmount: string;
+  minimumDestinationAmount?: string;
   estimatedFulfillTimeSec?: number;
   intentExecutionType?: 'SELF_PUBLISH' | 'GASLESS';
 }
@@ -132,6 +138,31 @@ interface QuoteRequestPayload {
   slippageBps?: number;
 }
 
+interface V1QuoteRequestPayload {
+  swapType: 'exact-in';
+  source: { chainId: number; token: string; amount: string };
+  destination: { chainId: number; token: string; recipient: string };
+  funder: string;
+  refundRecipient: string;
+  slippage?: number;
+  dappId: string;
+}
+
+interface V1QuoteResponse {
+  id?: unknown;
+  source?: { amount?: unknown };
+  destination?: { chainId?: unknown; amount?: unknown; minAmountOut?: unknown };
+  solver?: { id?: unknown };
+  expiresAt?: unknown;
+  execution?: {
+    encodedRoute?: unknown;
+    intent?: {
+      route?: { deadline?: unknown; portal?: unknown };
+      reward?: { deadline?: unknown; prover?: unknown };
+    };
+  };
+}
+
 @Injectable()
 export class QuoteService {
   constructor(
@@ -143,28 +174,46 @@ export class QuoteService {
     const { url, type, apiKey } = this.config.getQuoteEndpoint();
     const dAppID = this.config.getDappId();
     const isSolverV2 = type === 'solver-v2';
+    const isV1 = type === 'v1';
 
-    const request: QuoteRequestPayload = {
-      dAppID,
-      quoteRequest: {
-        sourceChainID: isSolverV2 ? params.source.toString() : Number(params.source),
-        sourceToken: params.rewardToken,
-        destinationChainID: isSolverV2 ? params.destination.toString() : Number(params.destination),
-        destinationToken: params.routeToken,
-        sourceAmount: params.amount.toString(),
-        funder: params.funder,
-        refundRecipient: params.funder,
-        recipient: params.recipient,
-        ...(params.slippageBps !== undefined && { slippageBps: params.slippageBps }),
-      },
-      // Top-level copy for the eco-quotes swap endpoint (see QuoteRequestPayload).
-      ...(params.slippageBps !== undefined && { slippageBps: params.slippageBps }),
-    };
-
-    if (isSolverV2) {
-      request.quoteID = crypto.randomUUID();
-      request.intentExecutionTypes = ['SELF_PUBLISH'];
-    }
+    const requestQuoteId = isV1 ? undefined : crypto.randomUUID();
+    const request: QuoteRequestPayload | V1QuoteRequestPayload = isV1
+      ? {
+          swapType: 'exact-in',
+          source: {
+            chainId: Number(params.source),
+            token: params.rewardToken,
+            amount: params.amount.toString(),
+          },
+          destination: {
+            chainId: Number(params.destination),
+            token: params.routeToken,
+            recipient: params.recipient,
+          },
+          funder: params.funder,
+          refundRecipient: params.funder,
+          ...(params.slippageBps !== undefined && { slippage: params.slippageBps / 10_000 }),
+          dappId: dAppID,
+        }
+      : {
+          dAppID,
+          quoteRequest: {
+            sourceChainID: isSolverV2 ? params.source.toString() : Number(params.source),
+            sourceToken: params.rewardToken,
+            destinationChainID: isSolverV2
+              ? params.destination.toString()
+              : Number(params.destination),
+            destinationToken: params.routeToken,
+            sourceAmount: params.amount.toString(),
+            funder: params.funder,
+            refundRecipient: params.funder,
+            recipient: params.recipient,
+            ...(params.slippageBps !== undefined && { slippageBps: params.slippageBps }),
+          },
+          ...(params.slippageBps !== undefined && { slippageBps: params.slippageBps }),
+          quoteID: requestQuoteId,
+          intentExecutionTypes: ['SELF_PUBLISH'],
+        };
 
     if (this.config.isDebug()) {
       this.display.log(
@@ -176,12 +225,39 @@ export class QuoteService {
 
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     if (apiKey) headers['x-api-key'] = apiKey;
+    const attributionSecret = process.env.ATTRIBUTION_SIGNING_SECRET;
+    const attributionCustomer = process.env.ATTRIBUTION_CUSTOMER_ID;
+    if (attributionSecret && attributionCustomer) {
+      const now = Date.now();
+      const context = Buffer.from(
+        JSON.stringify({
+          v: 1,
+          iat: now,
+          exp: now + 60_000,
+          source: 'api_key',
+          customerID: attributionCustomer,
+        })
+      ).toString('base64url');
+      headers['x-eco-attribution-context'] = context;
+      headers['x-eco-attribution-signature'] = createHmac('sha256', attributionSecret)
+        .update(context)
+        .digest('base64url');
+    }
 
-    const response = await fetch(url, {
+    const maxRateLimitRetries = Number(process.env.QUOTE_RATE_LIMIT_RETRIES ?? 0);
+    let response = await fetch(url, {
       method: 'POST',
       headers,
       body: JSON.stringify(request),
     });
+    for (let attempt = 1; response.status === 429 && attempt <= maxRateLimitRetries; attempt++) {
+      await new Promise(resolve => setTimeout(resolve, 6_000));
+      const retryRequest = request as unknown as Record<string, unknown>;
+      if (typeof retryRequest.quoteID === 'string') {
+        retryRequest.quoteID = `${retryRequest.quoteID.replace(/-r\d+$/, '')}-r${attempt}`;
+      }
+      response = await fetch(url, { method: 'POST', headers, body: JSON.stringify(request) });
+    }
 
     const elapsedMs = Number((performance.now() - startTime).toFixed(2));
 
@@ -192,6 +268,57 @@ export class QuoteService {
       this.display.log(`[DEBUG] Quote response: ${JSON.stringify(raw)}`);
     }
     if (!response.ok) throw new QuoteHttpError(response.status, raw, elapsedMs);
+
+    if (isV1) {
+      const v1 = raw as unknown as V1QuoteResponse;
+      const id = v1.id;
+      const sourceAmount = v1.source?.amount;
+      const destinationAmount = v1.destination?.amount;
+      const minimumDestinationAmount = v1.destination?.minAmountOut;
+      const solverId = v1.solver?.id;
+      const expiresAt = v1.expiresAt;
+      const encodedRoute = v1.execution?.encodedRoute;
+      const route = v1.execution?.intent?.route;
+      const reward = v1.execution?.intent?.reward;
+      const sourcePortal = route?.portal;
+      const prover = reward?.prover;
+      if (
+        typeof id !== 'string' ||
+        typeof sourceAmount !== 'string' ||
+        !/^[1-9]\d*$/.test(sourceAmount) ||
+        typeof destinationAmount !== 'string' ||
+        !/^[1-9]\d*$/.test(destinationAmount) ||
+        typeof minimumDestinationAmount !== 'string' ||
+        !/^\d+$/.test(minimumDestinationAmount) ||
+        typeof solverId !== 'string' ||
+        typeof expiresAt !== 'number' ||
+        !Number.isSafeInteger(expiresAt) ||
+        typeof encodedRoute !== 'string' ||
+        typeof route?.deadline !== 'number' ||
+        typeof reward?.deadline !== 'number' ||
+        typeof sourcePortal !== 'string' ||
+        typeof prover !== 'string'
+      ) {
+        throw new Error('Invalid v1 quote response: missing required quote-only fields');
+      }
+      return {
+        encodedRoute,
+        sourcePortal: sourcePortal as Address,
+        prover: prover as Address,
+        deadline: reward.deadline,
+        destinationAmount,
+        minimumDestinationAmount,
+        // Same-chain v1 swaps use the same Portal for publication and fulfillment.
+        destinationPortalAddress: sourcePortal as Address,
+        destinationChainId:
+          typeof v1.destination?.chainId === 'number' ? v1.destination.chainId : undefined,
+        receivedAt,
+        quoteId: id,
+        solverId,
+        rawResponse: raw,
+        elapsedMs,
+      };
+    }
 
     // The Eco swap service (…/exactIn/swap) returns the gateway array shape
     // (`data: [{ quoteData }]`) whether it's reached via API_GATEWAY_URL or via
@@ -204,7 +331,12 @@ export class QuoteService {
       if (!gw.data || gw.data.length === 0) {
         throw new Error('Invalid gateway response: no quotes returned');
       }
-      const entry = gw.data[0];
+      const preferred = process.env.PREFERRED_SOLVER_ID?.toLowerCase();
+      const entry =
+        (preferred && gw.data.find(e => e.solverID?.toLowerCase() === preferred)) || gw.data[0];
+      if (preferred && entry.solverID?.toLowerCase() !== preferred) {
+        throw new Error(`Preferred solver ${preferred} did not quote (got ${entry.solverID})`);
+      }
       const contracts = entry.quoteData?.contracts;
       if (!contracts?.sourcePortal || !contracts?.prover) {
         throw new Error('Quote response missing required contract addresses');
@@ -216,6 +348,7 @@ export class QuoteService {
         prover: contracts.prover,
         deadline: q.deadline,
         destinationAmount: q.destinationAmount,
+        minimumDestinationAmount: q.minimumDestinationAmount,
         estimatedFulfillTimeSec: q.estimatedFulfillTimeSec,
         intentExecutionType: q.intentExecutionType,
         destinationPortalAddress: contracts.destinationPortal,
@@ -223,6 +356,7 @@ export class QuoteService {
         receivedAt,
         quoteId: entry.quoteID,
         solverId: entry.solverID,
+        rawResponse: raw,
         elapsedMs,
       };
     }
@@ -247,12 +381,14 @@ export class QuoteService {
         prover: data.contracts.prover,
         deadline: q.deadline,
         destinationAmount: q.destinationAmount,
+        minimumDestinationAmount: q.minimumDestinationAmount,
         estimatedFulfillTimeSec: q.estimatedFulfillTimeSec,
         intentExecutionType: q.intentExecutionType,
         destinationPortalAddress: data.contracts.destinationPortal,
         destinationChainId: q.destinationChainID,
         receivedAt,
-        quoteId: request.quoteID,
+        quoteId: requestQuoteId,
+        rawResponse: raw,
         elapsedMs,
       };
     }
@@ -267,10 +403,12 @@ export class QuoteService {
       prover: data.contracts.prover,
       deadline: data.quoteResponse.deadline,
       destinationAmount: data.quoteResponse.destinationAmount,
+      minimumDestinationAmount: data.quoteResponse.minimumDestinationAmount,
       estimatedFulfillTimeSec: data.quoteResponse.estimatedFulfillTimeSec,
       intentExecutionType: data.quoteResponse.intentExecutionType,
       destinationPortalAddress: data.contracts.destinationPortal,
       receivedAt,
+      rawResponse: raw,
       elapsedMs,
     };
   }

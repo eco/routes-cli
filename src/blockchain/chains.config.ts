@@ -1,4 +1,16 @@
-import { arbitrum, bsc, hyperEvm, mainnet, plasma, polygon, ronin, sonic } from 'viem/chains';
+import {
+  arbitrum,
+  bsc,
+  hyperEvm,
+  mainnet,
+  monad,
+  plasma,
+  polygon,
+  ronin,
+  sonic,
+  unichain,
+  worldchain,
+} from 'viem/chains';
 
 import { ChainType } from '@/shared/types';
 
@@ -20,7 +32,9 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     name: 'Ethereum',
     type: ChainType.EVM,
     env: 'production',
-    rpcUrl: mainnet.rpcUrls.default.http[0],
+    rpcUrl: process.env.ALCHEMY_API_KEY
+      ? `https://eth-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`
+      : mainnet.rpcUrls.default.http[0],
     nativeCurrency: mainnet.nativeCurrency,
   },
   {
@@ -28,7 +42,9 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     name: 'Optimism',
     type: ChainType.EVM,
     env: 'production',
-    rpcUrl: 'https://mainnet.optimism.io',
+    rpcUrl: process.env.ALCHEMY_API_KEY
+      ? `https://opt-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`
+      : 'https://mainnet.optimism.io',
     nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
   },
   {
@@ -44,8 +60,26 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     name: 'Base',
     type: ChainType.EVM,
     env: 'production',
-    rpcUrl: 'https://mainnet.base.org',
+    rpcUrl: process.env.ALCHEMY_API_KEY
+      ? `https://base-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`
+      : 'https://mainnet.base.org',
     nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+  },
+  {
+    id: BigInt(monad.id),
+    name: monad.name,
+    type: ChainType.EVM,
+    env: 'production',
+    rpcUrl: monad.rpcUrls.default.http[0],
+    nativeCurrency: monad.nativeCurrency,
+  },
+  {
+    id: 5042n,
+    name: 'Arc',
+    type: ChainType.EVM,
+    env: 'production',
+    rpcUrl: `https://arc-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`,
+    nativeCurrency: { name: 'USDC', symbol: 'USDC', decimals: 18 },
   },
   {
     id: BigInt(plasma.id),
@@ -60,7 +94,9 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     name: arbitrum.name,
     type: ChainType.EVM,
     env: 'production',
-    rpcUrl: arbitrum.rpcUrls.default.http[0],
+    rpcUrl: process.env.ALCHEMY_API_KEY
+      ? `https://arb-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`
+      : arbitrum.rpcUrls.default.http[0],
     nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
   },
   {
@@ -68,7 +104,9 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     name: polygon.name,
     type: ChainType.EVM,
     env: 'production',
-    rpcUrl: polygon.rpcUrls.default.http[0],
+    rpcUrl: process.env.ALCHEMY_API_KEY
+      ? `https://polygon-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`
+      : polygon.rpcUrls.default.http[0],
     nativeCurrency: polygon.nativeCurrency,
   },
   {
@@ -92,8 +130,38 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     name: hyperEvm.name,
     type: ChainType.EVM,
     env: 'production',
-    rpcUrl: hyperEvm.rpcUrls.default.http[0],
+    rpcUrl: process.env.ALCHEMY_API_KEY
+      ? `https://hyperliquid-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`
+      : hyperEvm.rpcUrls.default.http[0],
     nativeCurrency: hyperEvm.nativeCurrency,
+  },
+  {
+    id: 33002n,
+    name: 'Zero',
+    type: ChainType.EVM,
+    env: 'production',
+    rpcUrl: `https://zerointerop-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`,
+    nativeCurrency: { name: 'ZRO', symbol: 'ZRO', decimals: 18 },
+  },
+  {
+    id: BigInt(unichain.id),
+    name: unichain.name,
+    type: ChainType.EVM,
+    env: 'production',
+    rpcUrl: process.env.ALCHEMY_API_KEY
+      ? `https://unichain-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`
+      : unichain.rpcUrls.default.http[0],
+    nativeCurrency: unichain.nativeCurrency,
+  },
+  {
+    id: BigInt(worldchain.id),
+    name: worldchain.name,
+    type: ChainType.EVM,
+    env: 'production',
+    rpcUrl: process.env.ALCHEMY_API_KEY
+      ? `https://worldchain-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`
+      : worldchain.rpcUrls.default.http[0],
+    nativeCurrency: worldchain.nativeCurrency,
   },
 
   // EVM - Development

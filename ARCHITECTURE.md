@@ -405,7 +405,7 @@ IntentService.buildIntent(config: IntentConfig)
 ### Quote Service (`src/core/utils/quote.ts`)
 
 **Endpoint selection (priority order):**
-1. `SOLVER_URL` → `{SOLVER_URL}/api/v2/quote/reverse`
+1. `SOLVER_URL` → `{SOLVER_URL}/v2/quote/reverse`
 2. `QUOTES_ENDPOINT_URL` → uses the exact value as the endpoint URL
 3. Default → `https://quotes.eco.com/api/v3/quotes/single`
 

@@ -47,6 +47,9 @@ export const TOKEN_CONFIGS: Record<string, TokenConfig> = {
       '137': AddressNormalizer.normalizeEvm(
         '0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359' as EvmAddress
       ), // Polygon
+      '143': AddressNormalizer.normalizeEvm(
+        '0x754704Bc059F8C67012fEd69BC8A327a5aafb603' as EvmAddress
+      ), // Monad
       '999': AddressNormalizer.normalizeEvm(
         '0xb88339CB7199b77E23DB6E890353E22632Ba630f' as EvmAddress
       ), // Hyperevm
@@ -114,6 +117,12 @@ export const TOKEN_CONFIGS: Record<string, TokenConfig> = {
     name: 'Global Dollar',
     decimals: 6,
     addresses: {
+      '1': AddressNormalizer.normalizeEvm(
+        '0xe343167631d89B6Ffc58B88d6b7fB0228795491D' as EvmAddress
+      ), // Ethereum
+      '42161': AddressNormalizer.normalizeEvm(
+        '0x004B506865409877C9fA29bfb1ebA929984B9bbC' as EvmAddress
+      ), // Arbitrum
       '1399811149': AddressNormalizer.normalizeSvm(
         '2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH' as SvmAddress
       ),
@@ -251,6 +260,43 @@ export const TOKEN_CONFIGS: Record<string, TokenConfig> = {
       '137': AddressNormalizer.normalizeEvm(
         '0x1BFD67037B42Cf73acF2047067bd4F2C47D9BfD6' as EvmAddress
       ), // Polygon
+    },
+  },
+  AUSD: {
+    symbol: 'AUSD',
+    name: 'Agora Dollar',
+    decimals: 6,
+    addresses: {
+      '1': AddressNormalizer.normalizeEvm(
+        '0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a' as EvmAddress
+      ), // Ethereum
+      '8453': AddressNormalizer.normalizeEvm(
+        '0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a' as EvmAddress
+      ), // Base
+      '42161': AddressNormalizer.normalizeEvm(
+        '0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a' as EvmAddress
+      ), // Arbitrum
+      '137': AddressNormalizer.normalizeEvm(
+        '0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a' as EvmAddress
+      ), // Polygon
+      '56': AddressNormalizer.normalizeEvm(
+        '0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a' as EvmAddress
+      ), // BNB Smart Chain
+      '143': AddressNormalizer.normalizeEvm(
+        '0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a' as EvmAddress
+      ), // Monad
+      '84532': AddressNormalizer.normalizeEvm(
+        '0xa9012a055bd4e0eDfF8Ce09f960291C09D5322dC' as EvmAddress
+      ), // Base Sepolia
+      '11155420': AddressNormalizer.normalizeEvm(
+        '0xa9012a055bd4e0eDfF8Ce09f960291C09D5322dC' as EvmAddress
+      ), // Optimism Sepolia
+      '11155111': AddressNormalizer.normalizeEvm(
+        '0xa9012a055bd4e0eDfF8Ce09f960291C09D5322dC' as EvmAddress
+      ), // Sepolia
+      '1399811149': AddressNormalizer.normalizeSvm(
+        'AUSD1jCcCyPLybk1YnvPWsHQSrZ46dxwoMniN4N2UEB9' as SvmAddress
+      ), // Solana
     },
   },
   cbBTC: {

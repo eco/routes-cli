@@ -38,11 +38,17 @@ import {
   aggregate,
   assertWithdrawal,
   DEFAULT_TOKEN_DECIMALS,
+  isNativeReward,
   pairToQuoteRequest,
+  resolveMinimumDestinationAmount,
   resolvePairRoute,
 } from './matrix.util';
 import { WithdrawalVerifierService } from './withdrawal-verifier.service';
-import { YellowLifecycleService } from './yellow-lifecycle.service';
+import {
+  isFlashSettledLeg,
+  YellowIntent,
+  YellowLifecycleService,
+} from './yellow-lifecycle.service';
 
 const DEFAULT_CONFIG_PATH = 'config/matrix-pairs.json';
 const DEFAULT_TIMEOUT_SEC = 180;
@@ -225,7 +231,10 @@ export class MatrixService {
       }
 
       row.childIntentHash = promoted.intent.intentHash;
-      row.proven = Boolean(promoted.intent.provenEvent);
+      row.burnTxHash = promoted.intent.burnEvent?.txHash;
+      // A Portal withdrawal presupposes proof; local legs settle both in one tx and never
+      // record a provenEvent.
+      row.proven = Boolean(promoted.intent.provenEvent || promoted.intent.withdrawnEvent);
       row.withdrawn = Boolean(promoted.intent.withdrawnEvent);
       if (!row.deliveryVerified && promoted.intent.fulfilledEvent?.txHash) {
         await this.verifyDeliveredSnapshot(
@@ -237,16 +246,26 @@ export class MatrixService {
       }
       if (!row.deliveryVerified) continue;
 
-      if (!promoted.intent.provenEvent || !promoted.intent.withdrawnEvent?.txHash) {
+      if (!promoted.intent.withdrawnEvent?.txHash) {
         row.phase = 'WITHDRAWAL_PENDING';
         row.error = undefined;
         continue;
       }
 
-      const { sourceChainId } = resolvePairRoute(pair);
+      // A funded top-up delivery vault C is a same-chain intent on the destination: its
+      // withdrawal lands there, not on the pair's source chain.
+      const sourceChainId =
+        promoted.intent.flags?.includes('STITCHED_FUNDED_TOP_UP') && promoted.intent.route?.source
+          ? Number(promoted.intent.route.source)
+          : resolvePairRoute(pair).sourceChainId;
       const sourceChain = this.chains.getChainById(BigInt(sourceChainId));
-      const expectedClaimant = pair.expectedClaimant ?? expectedClaimants[String(sourceChainId)];
-      if (!expectedClaimant) {
+      // Mirrors the parent's SOURCE_WITHDRAWN rule: a flash-settled local leg is claimed by
+      // the LocalProver, so only the kernel expectation is dropped; amount and funder stay.
+      const flashSettled = isFlashSettledLeg(promoted.intent);
+      const expectedClaimant = flashSettled
+        ? undefined
+        : (pair.expectedClaimant ?? expectedClaimants[String(sourceChainId)]);
+      if (!flashSettled && !expectedClaimant) {
         row.phase = 'WITHDRAWAL_MISMATCH';
         row.error = `expected kernel claimant missing for source chain ${sourceChainId}`;
         continue;
@@ -264,6 +283,9 @@ export class MatrixService {
           ? pair.inputToken
           : this.normalizer.denormalize(rewardEntry!.token as UniversalAddress, sourceChain.type);
       const expectedAmount = nativeAmount > 0n ? nativeAmount : BigInt(rewardEntry!.amount);
+      const childPortal = promoted.intent.flags?.includes('STITCHED_FUNDED_TOP_UP')
+        ? promoted.intent.route?.portal
+        : undefined;
       const facts = await this.withdrawalVerifier.verify(
         sourceChain,
         promoted.intent.intentHash,
@@ -271,7 +293,7 @@ export class MatrixService {
         rewardToken,
         undefined,
         expectedAmount,
-        row.sourcePortal as UniversalAddress | undefined
+        (childPortal ?? row.sourcePortal) as UniversalAddress | undefined
       );
       if ('error' in facts) {
         row.phase = 'WITHDRAWAL_MISMATCH';
@@ -279,10 +301,19 @@ export class MatrixService {
         continue;
       }
       const funder = deriveAddress(this.resolveKey(sourceChain.type)!, sourceChain.type);
+      // A funded C's fill tx also carries the sponsor's deposit into the vault, so the vault's net
+      // debit is the reward minus that gap, which the stored ceiling bounds.
+      const gapCeiling = BigInt(
+        promoted.intent.fulfillmentMetadata?.fundedTopUp?.gapCeilingUnits ?? '0'
+      );
+      const netDebitOk =
+        childPortal !== undefined &&
+        facts.withdrawnAmount <= expectedAmount &&
+        facts.withdrawnAmount >= expectedAmount - gapCeiling;
       const check = assertWithdrawal({
         chainType: sourceChain.type,
         withdrawnAmount: facts.withdrawnAmount,
-        expectedAmount,
+        expectedAmount: netDebitOk ? facts.withdrawnAmount : expectedAmount,
         claimant: facts.claimant,
         funder,
         expectedClaimant,
@@ -293,7 +324,21 @@ export class MatrixService {
         continue;
       }
 
+      if (promoted.destinationLeg) {
+        const outcome = await this.verifyDestinationLegWithdrawal(
+          pair,
+          row,
+          promoted.destinationLeg
+        );
+        if (!outcome.ok) {
+          row.phase = outcome.phase;
+          row.error = outcome.error;
+          continue;
+        }
+      }
+
       row.claimant = facts.claimant;
+      row.claimantRole = flashSettled ? 'local-prover' : 'kernel';
       row.expectedClaimant = expectedClaimant;
       row.withdrawnAmount = facts.withdrawnAmount.toString();
       row.withdrawalVerified = true;
@@ -312,6 +357,77 @@ export class MatrixService {
         `report=${resolvedReportPath}`
     );
     return report;
+  }
+
+  /**
+   * Stitched leg C settles on the destination chain: the CCTP mint funds its vault and the
+   * flash path fulfils and withdraws it in one tx, so its claimant is that chain's local prover.
+   */
+  private async verifyDestinationLegWithdrawal(
+    pair: MatrixPairConfig,
+    row: MatrixRow,
+    leg: YellowIntent
+  ): Promise<
+    | { ok: true }
+    | { ok: false; phase: 'WITHDRAWAL_PENDING' | 'WITHDRAWAL_MISMATCH'; error?: string }
+  > {
+    row.destinationIntentHash = leg.intentHash;
+    if (!leg.withdrawnEvent?.txHash) return { ok: false, phase: 'WITHDRAWAL_PENDING' };
+
+    const { destinationChainId } = resolvePairRoute(pair);
+    const chain = this.chains.getChainById(BigInt(destinationChainId));
+    const rewardEntry = leg.reward?.tokens?.[0];
+    if (!rewardEntry || BigInt(leg.reward?.nativeAmount ?? '0') > 0n) {
+      return {
+        ok: false,
+        phase: 'WITHDRAWAL_MISMATCH',
+        error: `destination leg ${leg.intentHash} must carry exactly one token reward`,
+      };
+    }
+    const key = this.resolveKey(chain.type);
+    if (!key) {
+      return {
+        ok: false,
+        phase: 'WITHDRAWAL_MISMATCH',
+        error: `no ${chain.type} key to derive the destination-leg funder`,
+      };
+    }
+
+    const expectedAmount = BigInt(rewardEntry.amount);
+    const facts = await this.withdrawalVerifier.verify(
+      chain,
+      leg.intentHash,
+      leg.withdrawnEvent.txHash,
+      this.normalizer.denormalize(rewardEntry.token as UniversalAddress, chain.type),
+      undefined,
+      expectedAmount,
+      leg.route?.portal as UniversalAddress | undefined
+    );
+    if ('error' in facts) {
+      return {
+        ok: false,
+        phase: 'WITHDRAWAL_MISMATCH',
+        error: `destination leg withdrawal verification failed: ${facts.error}`,
+      };
+    }
+    const check = assertWithdrawal({
+      chainType: chain.type,
+      withdrawnAmount: facts.withdrawnAmount,
+      expectedAmount,
+      claimant: facts.claimant,
+      funder: deriveAddress(key, chain.type),
+    });
+    if (!check.ok || facts.claimedMarkerPresent === false) {
+      return {
+        ok: false,
+        phase: 'WITHDRAWAL_MISMATCH',
+        error: check.ok
+          ? 'destination leg claimed-marker PDA not found'
+          : `destination leg: ${check.error}`,
+      };
+    }
+    row.destinationClaimant = facts.claimant;
+    return { ok: true };
   }
 
   private loadConfig(configPath: string): {
@@ -385,6 +501,7 @@ export class MatrixService {
       row.solverId = quote.solverId;
       row.sourcePortal = quote.sourcePortal;
       row.prover = quote.prover;
+      row.quoteResponseBody = quote.rawResponse;
       this.display.log(`${tag}  QUOTED (${quote.elapsedMs}ms)`);
     } catch (error) {
       row.phase = 'QUOTE_FAILED';
@@ -441,6 +558,10 @@ export class MatrixService {
         row.quoteId = quote.quoteId;
         row.solverId = quote.solverId;
         row.recipient = recipient;
+        row.minimumDestinationAmount = resolveMinimumDestinationAmount(
+          quote.minimumDestinationAmount,
+          quote.destinationAmount
+        );
       } catch (error) {
         row.phase = 'QUOTE_FAILED';
         row.error = errMsg(error);
@@ -575,9 +696,69 @@ export class MatrixService {
     }
 
     await this.verifyWithdrawal(pair, row, chain, status, expectedClaimants, tag);
-    if (isCrossChain && row.sourceWithdrawalVerified) {
+    if (!isCrossChain && row.withdrawalVerified) {
+      await this.verifyLocalDelivery(pair, row, chain, tag);
+    } else if (isCrossChain && row.sourceWithdrawalVerified) {
       await this.verifyCrossChainDelivery(pair, row, timeoutSec, tag);
     }
+  }
+
+  private async verifyLocalDelivery(
+    pair: MatrixPairConfig,
+    row: MatrixRow,
+    chain: ChainConfig,
+    tag: string
+  ): Promise<void> {
+    if (!row.fulfillmentTxHash || !row.recipient) {
+      row.phase = 'DELIVERY_MISMATCH';
+      row.error = 'local delivery requires a settlement tx hash and recipient';
+      this.display.log(`${tag}  DELIVERY_MISMATCH (${row.error})`);
+      return;
+    }
+
+    // A sponsored swap pays the recipient from its delivery vault C, which Solana fills in its
+    // own transaction after A; EVM fills both in one batch, so this is A's tx there.
+    let deliveryTxHash = row.fulfillmentTxHash;
+    if (row.quoteId) {
+      const deliveryTx = await this.yellowLifecycle.waitForFundedTopUpDeliveryTx(
+        row.quoteId,
+        DEFAULT_TIMEOUT_SEC * 1_000
+      );
+      if (deliveryTx) deliveryTxHash = deliveryTx;
+    }
+    const facts = await this.deliveryVerifier.verify(
+      chain,
+      deliveryTxHash,
+      pair.outputToken,
+      row.recipient
+    );
+    if ('error' in facts) {
+      row.phase = 'DELIVERY_MISMATCH';
+      row.error = `destination delivery verification failed: ${facts.error}`;
+      this.display.log(`${tag}  DELIVERY_MISMATCH (${row.error})`);
+      return;
+    }
+
+    const minimum = BigInt(row.minimumDestinationAmount ?? '1');
+    if (facts.deliveredAmount < minimum) {
+      row.phase = 'DELIVERY_MISMATCH';
+      row.error = `delivered amount ${facts.deliveredAmount} below quote minimum ${minimum}`;
+      this.display.log(`${tag}  DELIVERY_MISMATCH (${row.error})`);
+      return;
+    }
+
+    const outputDecimals = isNativeReward(chain.type, pair.outputToken)
+      ? chain.nativeCurrency.decimals
+      : (pair.outputDecimals ?? DEFAULT_TOKEN_DECIMALS);
+    row.deliveryVerified = true;
+    row.deliveredAmount = facts.deliveredAmount.toString();
+    row.deliveredAmountHuman = formatUnits(facts.deliveredAmount, outputDecimals);
+    row.phase = 'SUCCEEDED';
+    row.error = undefined;
+    this.display.log(
+      `${tag}  SUCCEEDED tx=${row.fulfillmentTxHash} delivered=${row.deliveredAmountHuman} ` +
+        `withdrawn=${row.withdrawnAmountHuman}`
+    );
   }
 
   private async verifyCrossChainDelivery(
@@ -614,6 +795,7 @@ export class MatrixService {
     }
 
     row.childIntentHash = promoted.intent.intentHash;
+    row.burnTxHash = promoted.intent.burnEvent?.txHash;
     const fulfilled = promoted.intent.fulfilledEvent;
     if (!fulfilled?.txHash) {
       row.error = `child ${promoted.intent.intentHash} not fulfilled before timeout`;
@@ -664,7 +846,7 @@ export class MatrixService {
     row.deliveredAmount = facts.deliveredAmount.toString();
     row.deliveredAmountHuman = formatUnits(facts.deliveredAmount, outputDecimals);
     row.minimumDestinationAmount = minimum.toString();
-    row.proven = Boolean(promoted.intent.provenEvent);
+    row.proven = Boolean(promoted.intent.provenEvent || promoted.intent.withdrawnEvent);
     row.withdrawn = Boolean(promoted.intent.withdrawnEvent);
     row.phase = 'DELIVERED_PENDING_WITHDRAWAL';
     row.error = undefined;
@@ -759,12 +941,11 @@ export class MatrixService {
       return;
     }
 
-    row.phase = 'SUCCEEDED';
+    row.phase = 'FULFILLED';
     row.withdrawn = true;
     row.withdrawalVerified = true;
-    row.deliveryVerified = true;
     this.display.log(
-      `${tag}  FULFILLED+WITHDRAWN tx=${status.fulfillmentTxHash} ` +
+      `${tag}  WITHDRAWAL_VERIFIED tx=${status.fulfillmentTxHash} ` +
         `withdrawn=${row.withdrawnAmountHuman} claimant=${facts.claimant} ` +
         `gas=${row.gasCost?.native ?? 'n/a'}${row.gasCost?.symbol ? ' ' + row.gasCost.symbol : ''}`
     );

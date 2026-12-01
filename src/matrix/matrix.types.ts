@@ -107,6 +107,12 @@ export interface MatrixRow {
   /** Local source-swap parent intent. Kept as intentHash for backwards compatibility. */
   intentHash?: string;
   childIntentHash?: string;
+  /** Stitched burn leg's own local settlement tx (source chain), when delivery happens elsewhere. */
+  burnTxHash?: string;
+  /** Stitched leg C on the destination chain, when the corridor has one. */
+  destinationIntentHash?: string;
+  /** Claimant of leg C's flash withdrawal (the destination chain's local prover). */
+  destinationClaimant?: string;
   /** Portal the intent was funded against (from the quote), for status polling. */
   sourcePortal?: string;
   publishTxHash?: string;
@@ -139,6 +145,11 @@ export interface MatrixRow {
   withdrawnAmountHuman?: string;
   /** Address the withdrawn reward settled to (the solver's claimant). */
   claimant?: string;
+  /**
+   * Who the claimant is expected to be: the kernel for cross-chain children, the chain's
+   * LocalProver for a local leg settled fulfil+withdraw in one flash transaction.
+   */
+  claimantRole?: 'kernel' | 'local-prover';
   /** Expected claimant used for the assertion (from config), if any. */
   expectedClaimant?: string;
   sourceSettlementTxHash?: string;

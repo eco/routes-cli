@@ -1,6 +1,11 @@
 #!/usr/bin/env node
+// Must be the first import: chains.config.ts reads ALCHEMY_API_KEY at module-evaluation
+// time (not lazily), so .env has to be loaded before AppModule's dependency graph pulls
+// that file in — otherwise the ALCHEMY_API_KEY-derived RPC URLs silently fall back to
+// viem's public defaults for the rest of the process lifetime.
 import { CommandFactory } from 'nest-commander';
 
+import 'dotenv/config';
 import 'reflect-metadata';
 
 import { AppModule } from './app.module';

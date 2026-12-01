@@ -100,10 +100,9 @@ export class WithdrawalVerifierService {
   }
 
   /**
-   * SVM: scan meta.pre/postTokenBalances for the reward mint, compute per-owner
-   * raw deltas from `uiTokenAmount.amount`, and pick the positive-delta owner
-   * that is NOT the vault PDA as the claimant. Also confirm the claimed-marker
-   * PDA exists as an independent "withdrawn" signal.
+   * SVM: decode the matching withdrawal event for the claimant, then prove the
+   * derived intent vault funded the withdrawal from its native/SPL balance debit.
+   * Also confirm the claimed-marker PDA exists as an independent signal.
    */
   private async verifySvm(
     chain: ChainConfig,
@@ -153,13 +152,13 @@ export class WithdrawalVerifierService {
       withdrawnAmount = debit;
     } else {
       const deltas = computeOwnerDeltas(rewardToken, pre, post);
-      const claimantDelta = deltas.find(entry => entry.owner === claimant && entry.delta > 0n);
-      if (!claimantDelta) {
+      const vaultDebit = deltas.find(entry => entry.owner === vaultOwner && entry.delta < 0n);
+      if (!vaultDebit) {
         return {
-          error: `withdrawal claimant ${claimant} received no reward mint ${rewardToken}`,
+          error: `intent vault ${vaultOwner} did not decrease reward mint ${rewardToken}`,
         };
       }
-      withdrawnAmount = claimantDelta.delta;
+      withdrawnAmount = -vaultDebit.delta;
     }
 
     const claimedMarker = calculateClaimedMarkerPDA(intentHash, portalProgramId);

@@ -39,3 +39,9 @@ results/
 CLAUDE.md
 thoughts/
 .worktrees/
+
+docs/superpowers/
+# Local run state and env backups (never commit)
+.env*.bak
+overnight-state.json
+scripts/*-intent.json

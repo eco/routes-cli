@@ -43,6 +43,18 @@ export function resolvePairRoute(pair: MatrixPairConfig): {
   };
 }
 
+/** Select a usable delivery floor without allowing an absent/zero minimum to weaken verification. */
+export function resolveMinimumDestinationAmount(
+  minimumDestinationAmount: string | undefined,
+  destinationAmount: string
+): string {
+  if (minimumDestinationAmount && /^[1-9]\d*$/.test(minimumDestinationAmount)) {
+    return minimumDestinationAmount;
+  }
+  if (/^[1-9]\d*$/.test(destinationAmount)) return destinationAmount;
+  throw new Error('quote has no positive destination amount');
+}
+
 /**
  * Map a same-chain pair to a QuoteService request. Source == destination ==
  * chainId; the funder locks `inputToken` (reward) and the recipient receives

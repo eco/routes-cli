@@ -52,16 +52,19 @@ export class ConfigService {
 
   getQuoteEndpoint(): {
     url: string;
-    type: 'solver-v2' | 'gateway' | 'custom' | 'production';
+    type: 'solver-v2' | 'custom-solver-v2' | 'gateway' | 'v1' | 'custom' | 'production';
     apiKey?: string;
   } {
+    // One key for every endpoint type: API_KEY is sent as `x-api-key` whether
+    // the quote goes to a solver, a custom URL, the gateway or production.
+    // QUOTES_API_KEY stays as a fallback so existing .env files keep working.
+    const apiKey = this.config.get<string>('API_KEY') ?? this.config.get<string>('QUOTES_API_KEY');
+
     const solverUrl = this.config.get<string>('SOLVER_URL');
     if (solverUrl) {
-      return {
-        url: `${solverUrl}/api/v2/quote/reverse`,
-        type: 'solver-v2',
-        apiKey: this.config.get<string>('QUOTES_API_KEY'),
-      };
+      // No `/api` prefix: SOLVER_URL points at the slug-based gateway route
+      // (e.g. https://api.stag.eco.com/solver), which already carries it.
+      return { url: `${solverUrl}/v2/quote/reverse`, type: 'solver-v2', apiKey };
     }
     // An explicitly-set quotes URL takes priority over the gateway, so you can
     // point at e.g. the production swap service while API_GATEWAY_URL stays on
@@ -69,24 +72,25 @@ export class ConfigService {
     // in QuoteService, so a swap endpoint works under this 'custom' type too.
     const endpointUrl = this.config.get<string>('QUOTES_ENDPOINT_URL');
     if (endpointUrl) {
-      return {
-        url: endpointUrl,
-        type: 'custom',
-        apiKey: this.config.get<string>('QUOTES_API_KEY'),
-      };
+      if (new URL(endpointUrl).pathname.replace(/\/+$/, '') === '/v1/quotes') {
+        return { url: endpointUrl, type: 'v1', apiKey };
+      }
+      // QUOTES_ENDPOINT_URL can point at a solver-v2 route reached through a
+      // slug-based API Gateway (SOLVER_URL's hardcoded /api/v2/quote/reverse
+      // suffix doesn't fit that URL shape) — QUOTES_ENDPOINT_SOLVER_SHAPE=true
+      // opts into solver-v2 request shape (string chain IDs, quoteID,
+      // intentExecutionTypes) for that case.
+      const solverShape = this.config.get<boolean>('QUOTES_ENDPOINT_SOLVER_SHAPE');
+      return { url: endpointUrl, type: solverShape ? 'custom-solver-v2' : 'custom', apiKey };
     }
     const gatewayUrl = this.config.get<string>('API_GATEWAY_URL');
     if (gatewayUrl) {
-      return {
-        url: gatewayUrl,
-        type: 'gateway',
-        apiKey: this.config.get<string>('API_GATEWAY_KEY'),
-      };
+      return { url: gatewayUrl, type: 'gateway', apiKey };
     }
     return {
       url: 'https://quotes.eco.com/api/v3/quotes/single',
       type: 'production',
-      apiKey: this.config.get<string>('QUOTES_API_KEY'),
+      apiKey,
     };
   }
 

@@ -10,6 +10,7 @@ import {
   evmGasCost,
   pairToQuoteRequest,
   percentile,
+  resolveMinimumDestinationAmount,
   resolvePairRoute,
   svmGasCost,
 } from '@/matrix/matrix.util';
@@ -124,6 +125,25 @@ describe('gas math', () => {
     expect(g.raw).toBe('5000');
     expect(g.native).toBe('0.000005');
     expect(g.symbol).toBe('SOL');
+  });
+});
+
+describe('resolveMinimumDestinationAmount', () => {
+  it('uses the positive quote minimum', () => {
+    expect(resolveMinimumDestinationAmount('794559', '836377')).toBe('794559');
+  });
+
+  it.each([undefined, '', '0', '-1', 'not-an-amount'])(
+    '%s falls back to destination amount',
+    value => {
+      expect(resolveMinimumDestinationAmount(value, '836377')).toBe('836377');
+    }
+  );
+
+  it('fails closed when neither amount is a positive integer', () => {
+    expect(() => resolveMinimumDestinationAmount('0', '')).toThrow(
+      'quote has no positive destination amount'
+    );
   });
 });
 

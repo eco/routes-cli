@@ -8,6 +8,7 @@ import {
   Account,
   Address,
   Chain,
+  defineChain,
   encodeFunctionData,
   erc20Abi,
   Hex,
@@ -418,7 +419,24 @@ export class EvmPublisher extends BasePublisher {
 
   private getChain(chainId: bigint): Chain {
     const id = Number(chainId);
-    const viemChain = Object.values(chains).find((chain: Chain) => chain.id === id);
+    const viemChain =
+      Object.values(chains).find((chain: Chain) => chain.id === id) ??
+      (id === 5042
+        ? defineChain({
+            id: 5042,
+            name: 'Arc',
+            nativeCurrency: { name: 'USDC', symbol: 'USDC', decimals: 18 },
+            rpcUrls: { default: { http: [this.rpcUrl] } },
+          })
+        : id === 33002
+          ? defineChain({
+              id: 33002,
+              name: 'Zero',
+              nativeCurrency: { name: 'ZRO', symbol: 'ZRO', decimals: 18 },
+              rpcUrls: { default: { http: [this.rpcUrl] } },
+              contracts: { multicall3: { address: '0xcA11bde05977b3631167028862bE2a173976CA11' } },
+            })
+          : undefined);
 
     if (!viemChain) {
       throw new Error(
