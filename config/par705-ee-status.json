@@ -1,0 +1,40 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "8453-10-usdc-weth",
+      "label": "Base USDC -> Optimism WETH (stable-source stitch)",
+      "path": "dest-swap",
+      "sourceChainId": 8453,
+      "destinationChainId": 10,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "0x4200000000000000000000000000000000000006",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 18,
+      "slippageBps": 100
+    },
+    {
+      "id": "8453-10-weth-usdc",
+      "label": "Base WETH -> Optimism USDC (source swap + stitched ladder)",
+      "path": "source-swap",
+      "sourceChainId": 8453,
+      "destinationChainId": 10,
+      "inputToken": "0x4200000000000000000000000000000000000006",
+      "outputToken": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      "amount": "0.001",
+      "inputDecimals": 18,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    }
+  ],
+  "expectedClaimants": {
+    "1399811149": "2SzFtTTGjtVWkAnqjdRXGCLyBohNz6fnwsT7NBtAPB6c",
+    "8453": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "42161": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "10": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F"
+  }
+}

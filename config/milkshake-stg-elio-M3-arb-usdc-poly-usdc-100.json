@@ -1,0 +1,24 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "M3-arb-usdc-poly-usdc-100",
+      "label": "Arb USDC -> Poly USDC $100 (inventory)",
+      "path": "no-swap",
+      "sourceChainId": 42161,
+      "destinationChainId": 137,
+      "inputToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "outputToken": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "amount": "100",
+      "slippageBps": 50
+    }
+  ],
+  "expectedClaimants": {
+    "1": "0x87eE1316e598466Ccb26a1e1F18dBba02939D5b5",
+    "137": "0x87eE1316e598466Ccb26a1e1F18dBba02939D5b5",
+    "42161": "0x87eE1316e598466Ccb26a1e1F18dBba02939D5b5"
+  }
+}

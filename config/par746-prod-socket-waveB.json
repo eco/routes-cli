@@ -1,0 +1,60 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "expectedClaimants": {
+    "1": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "10": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "130": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "137": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "143": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "999": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "5042": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "8453": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "9745": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "42161": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "1399811149": "CocBvDgmaE92PW4icvNRQjYp78rHVNwaSTZrUEDYbNTM"
+  },
+  "pairs": [
+    {
+      "id": "p2",
+      "label": "L2: 42161:USDG -> 9745:USDC",
+      "path": "any-to-any",
+      "sourceChainId": 42161,
+      "destinationChainId": 9745,
+      "inputToken": "0x004b506865409877c9fa29bfb1eba929984b9bbc",
+      "outputToken": "0x2d661c89d812261039af9764eceaaee884f5f67f",
+      "amount": "0.99",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "p4",
+      "label": "L4: 130:USDT -> 143:USDT0",
+      "path": "any-to-any",
+      "sourceChainId": 130,
+      "destinationChainId": 143,
+      "inputToken": "0x588ce4f028d8e7b53b687865d6a67b3a54c75518",
+      "outputToken": "0xe7cd86e13ac4309349f30b3435a9d337750fc82d",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "p17",
+      "label": "L17: 8453:USDT -> 1:ETH",
+      "path": "any-to-any",
+      "sourceChainId": 8453,
+      "destinationChainId": 1,
+      "inputToken": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+      "outputToken": "0x0000000000000000000000000000000000000000",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 18,
+      "slippageBps": 100
+    }
+  ]
+}

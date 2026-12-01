@@ -1,0 +1,19 @@
+{
+  "quoteActors": { "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1" },
+  "pairs": [
+    {
+      "id": "sponsored-swap-42161-usdt0-usdc",
+      "label": "Arbitrum USDT0 -> Arbitrum USDC (sponsored swap)",
+      "path": "source-swap",
+      "sourceChainId": 42161,
+      "destinationChainId": 42161,
+      "inputToken": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "outputToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    }
+  ],
+  "expectedClaimants": { "42161": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F" }
+}

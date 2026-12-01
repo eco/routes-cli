@@ -1,0 +1,34 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "expectedClaimants": {
+    "1": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "10": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "130": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "137": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "143": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "999": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "5042": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "8453": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "9745": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "42161": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "1399811149": "CocBvDgmaE92PW4icvNRQjYp78rHVNwaSTZrUEDYbNTM"
+  },
+  "pairs": [
+    {
+      "id": "p5",
+      "label": "L5: 143:USDT0 -> 1:RLUSD",
+      "path": "any-to-any",
+      "sourceChainId": 143,
+      "destinationChainId": 1,
+      "inputToken": "0xe7cd86e13ac4309349f30b3435a9d337750fc82d",
+      "outputToken": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+      "amount": "0.99",
+      "inputDecimals": 6,
+      "outputDecimals": 18,
+      "slippageBps": 100
+    }
+  ]
+}

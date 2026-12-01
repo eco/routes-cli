@@ -1,0 +1,104 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "M5-01",
+      "label": "USDT Ethereum -> USDC Solana",
+      "path": "any-to-any",
+      "sourceChainId": 1,
+      "destinationChainId": 1399811149,
+      "inputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "outputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M5-02",
+      "label": "USDT0 Arbitrum -> USDC Solana",
+      "path": "any-to-any",
+      "sourceChainId": 42161,
+      "destinationChainId": 1399811149,
+      "inputToken": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "outputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M5-03",
+      "label": "USDT0 HyperEVM -> USDC Solana",
+      "path": "any-to-any",
+      "sourceChainId": 999,
+      "destinationChainId": 1399811149,
+      "inputToken": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+      "outputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M5-04",
+      "label": "USDT0 Polygon -> USDC Solana",
+      "path": "any-to-any",
+      "sourceChainId": 137,
+      "destinationChainId": 1399811149,
+      "inputToken": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+      "outputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M5-05",
+      "label": "USDC Solana -> USDT Ethereum",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 1,
+      "inputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "outputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M5-06",
+      "label": "USDC Solana -> USDT0 Arbitrum",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 42161,
+      "inputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "outputToken": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M5-07",
+      "label": "USDC Solana -> USDT0 HyperEVM",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 999,
+      "inputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "outputToken": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M5-08",
+      "label": "USDC Solana -> USDT0 Polygon",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 137,
+      "inputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "outputToken": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    }
+  ]
+}

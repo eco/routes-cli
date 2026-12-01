@@ -1,0 +1,20 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1"
+  },
+  "pairs": [
+    {
+      "id": "STG-PAXOS-USDC-PYUSD-01",
+      "label": "Ethereum USDC -> PYUSD (same-chain swap)",
+      "path": "dest-swap",
+      "sourceChainId": 1,
+      "destinationChainId": 1,
+      "inputToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "outputToken": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    }
+  ]
+}

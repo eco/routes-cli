@@ -1,0 +1,34 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "expectedClaimants": {
+    "1": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "10": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "130": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "137": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "143": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "999": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "5042": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "8453": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "9745": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "42161": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "1399811149": "CocBvDgmaE92PW4icvNRQjYp78rHVNwaSTZrUEDYbNTM"
+  },
+  "pairs": [
+    {
+      "id": "p7",
+      "label": "L7: 10:WBTC -> 1399811149:USDT",
+      "path": "any-to-any",
+      "sourceChainId": 10,
+      "destinationChainId": 1399811149,
+      "inputToken": "0x68f180fcce6836688e9084f035309e29bf0a2095",
+      "outputToken": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "amount": "0.000013",
+      "inputDecimals": 8,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    }
+  ]
+}

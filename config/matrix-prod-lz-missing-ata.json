@@ -1,0 +1,13 @@
+{
+  "pairs": [{
+    "id": "PROD-LZ-MISSING-ATA",
+    "label": "Base 1 USDC to Solana USDC with recipient ATA absent",
+    "path": "no-swap",
+    "sourceChainId": 8453,
+    "destinationChainId": 1399811149,
+    "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "outputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "amount": "1",
+    "inputDecimals": 6
+  }]
+}

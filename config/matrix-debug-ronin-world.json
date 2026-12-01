@@ -1,0 +1,32 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "DBG-01",
+      "label": "USDC Ronin -> USDT Solana",
+      "path": "any-to-any",
+      "sourceChainId": 2020,
+      "destinationChainId": 1399811149,
+      "inputToken": "0x0B7007c13325C48911F73A2daD5FA5dCBf808aDc",
+      "outputToken": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "DBG-02",
+      "label": "USDC World Chain -> USDT Solana",
+      "path": "any-to-any",
+      "sourceChainId": 480,
+      "destinationChainId": 1399811149,
+      "inputToken": "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1",
+      "outputToken": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    }
+  ]
+}

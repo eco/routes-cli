@@ -1,0 +1,59 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "ENG-PROD-INVENTORY-1USD-ETH",
+      "label": "Base 1 USDC to ETH",
+      "path": "dest-swap",
+      "sourceChainId": 8453,
+      "destinationChainId": 1,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "0x0000000000000000000000000000000000000000",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 18
+    },
+    {
+      "id": "ENG-PROD-INVENTORY-1USD-WBTC",
+      "label": "Base 1 USDC to WBTC",
+      "path": "dest-swap",
+      "sourceChainId": 8453,
+      "destinationChainId": 1,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 8
+    },
+    {
+      "id": "ENG-PROD-INVENTORY-1USD-CBBTC",
+      "label": "Base 1 USDC to cbBTC",
+      "path": "dest-swap",
+      "sourceChainId": 8453,
+      "destinationChainId": 8453,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 8
+    },
+    {
+      "id": "ENG-PROD-INVENTORY-1USD-SOL",
+      "label": "Base 1 USDC to SOL",
+      "path": "dest-swap",
+      "sourceChainId": 8453,
+      "destinationChainId": 1399811149,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "11111111111111111111111111111111",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 9
+    }
+  ],
+  "expectedClaimants": {
+    "8453": "0x1Da38A31F369343bdD33cCc48E89D165E8ab3450"
+  }
+}

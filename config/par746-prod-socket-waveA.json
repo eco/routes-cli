@@ -1,0 +1,125 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "expectedClaimants": {
+    "1": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "10": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "130": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "137": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "143": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "999": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "5042": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "8453": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "9745": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "42161": "0x466caF9F946c9C2A76Cb7CD680c53C91CbBb7Ff1",
+    "1399811149": "CocBvDgmaE92PW4icvNRQjYp78rHVNwaSTZrUEDYbNTM"
+  },
+  "pairs": [
+    {
+      "id": "p1-1-eth-42161-usdg",
+      "label": "L1: 1:ETH -> 42161:USDG",
+      "path": "any-to-any",
+      "sourceChainId": 1,
+      "destinationChainId": 42161,
+      "inputToken": "0x0000000000000000000000000000000000000000",
+      "outputToken": "0x004b506865409877c9fa29bfb1eba929984b9bbc",
+      "amount": "0.00040468",
+      "inputDecimals": 18,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "p8-1399811149-usdt-137-wsol",
+      "label": "L8: 1399811149:USDT -> 137:WSOL",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 137,
+      "inputToken": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "outputToken": "0xd93f7e271cb87c23aaa73edc008a79646d1f9912",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 9,
+      "slippageBps": 100
+    },
+    {
+      "id": "p9-137-wsol-8453-usdt",
+      "label": "L9: 137:WSOL -> 8453:USDT",
+      "path": "any-to-any",
+      "sourceChainId": 137,
+      "destinationChainId": 8453,
+      "inputToken": "0xd93f7e271cb87c23aaa73edc008a79646d1f9912",
+      "outputToken": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+      "amount": "0.00942063",
+      "inputDecimals": 9,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "p10-8453-usdt-5042-usdc",
+      "label": "L10: 8453:USDT -> 5042:USDC",
+      "path": "any-to-any",
+      "sourceChainId": 8453,
+      "destinationChainId": 5042,
+      "inputToken": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+      "outputToken": "0x3600000000000000000000000000000000000000",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "p13-1-usdt-10-weth",
+      "label": "L13: 1:USDT -> 10:WETH",
+      "path": "any-to-any",
+      "sourceChainId": 1,
+      "destinationChainId": 10,
+      "inputToken": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "outputToken": "0x4200000000000000000000000000000000000006",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 18,
+      "slippageBps": 100
+    },
+    {
+      "id": "p14-10-weth-1-usdt",
+      "label": "L14: 10:WETH -> 1:USDT",
+      "path": "any-to-any",
+      "sourceChainId": 10,
+      "destinationChainId": 1,
+      "inputToken": "0x4200000000000000000000000000000000000006",
+      "outputToken": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "amount": "0.00040468",
+      "inputDecimals": 18,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "p15-1-usdt-1399811149-sol",
+      "label": "L15: 1:USDT -> 1399811149:SOL",
+      "path": "any-to-any",
+      "sourceChainId": 1,
+      "destinationChainId": 1399811149,
+      "inputToken": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "outputToken": "11111111111111111111111111111111",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 9,
+      "slippageBps": 100
+    },
+    {
+      "id": "p16-1399811149-sol-8453-usdt",
+      "label": "L16: 1399811149:SOL -> 8453:USDT",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 8453,
+      "inputToken": "11111111111111111111111111111111",
+      "outputToken": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+      "amount": "0.00942063",
+      "inputDecimals": 9,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    }
+  ]
+}

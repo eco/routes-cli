@@ -1,0 +1,24 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "topup-8453-sol-usdc",
+      "label": "Base USDC -> Solana USDC (funded top-up)",
+      "path": "no-swap",
+      "sourceChainId": 8453,
+      "destinationChainId": 1399811149,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    }
+  ],
+  "expectedClaimants": {
+    "8453": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F"
+  }
+}

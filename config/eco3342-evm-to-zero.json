@@ -1,0 +1,125 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1"
+  },
+  "expectedClaimants": {},
+  "pairs": [
+    {
+      "id": "Z-1-zero",
+      "label": "Ethereum USDT -> Zero USDT0 (v4 LayerZero)",
+      "path": "no-swap",
+      "sourceChainId": 1,
+      "destinationChainId": 33002,
+      "inputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "outputToken": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "Z-10-zero",
+      "label": "Optimism USDC -> Zero USDT0 (v4 LayerZero)",
+      "path": "no-swap",
+      "sourceChainId": 10,
+      "destinationChainId": 33002,
+      "inputToken": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      "outputToken": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "Z-8453-zero",
+      "label": "Base USDC -> Zero USDT0 (v4 LayerZero)",
+      "path": "no-swap",
+      "sourceChainId": 8453,
+      "destinationChainId": 33002,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "Z-42161-zero",
+      "label": "Arbitrum USDT0 -> Zero USDT0 (v4 LayerZero)",
+      "path": "no-swap",
+      "sourceChainId": 42161,
+      "destinationChainId": 33002,
+      "inputToken": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "outputToken": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "Z-137-zero",
+      "label": "Polygon USDT0 -> Zero USDT0 (v4 LayerZero)",
+      "path": "no-swap",
+      "sourceChainId": 137,
+      "destinationChainId": 33002,
+      "inputToken": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+      "outputToken": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "Z-130-zero",
+      "label": "Unichain USDC -> Zero USDT0 (v4 LayerZero)",
+      "path": "no-swap",
+      "sourceChainId": 130,
+      "destinationChainId": 33002,
+      "inputToken": "0x078D782b760474a361dDA0AF3839290b0EF57AD6",
+      "outputToken": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+      "amount": "0.9",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "Z-143-zero",
+      "label": "Monad USDC -> Zero USDT0 (v4 LayerZero)",
+      "path": "no-swap",
+      "sourceChainId": 143,
+      "destinationChainId": 33002,
+      "inputToken": "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+      "outputToken": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "Z-5042-zero",
+      "label": "Arc USDC -> Zero USDT0 (v4 LayerZero)",
+      "path": "no-swap",
+      "sourceChainId": 5042,
+      "destinationChainId": 33002,
+      "inputToken": "0x3600000000000000000000000000000000000000",
+      "outputToken": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "Z-9745-zero",
+      "label": "Plasma USDT0 -> Zero USDT0 (v4 LayerZero)",
+      "path": "no-swap",
+      "sourceChainId": 9745,
+      "destinationChainId": 33002,
+      "inputToken": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+      "outputToken": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    }
+  ]
+}

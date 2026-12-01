@@ -1,0 +1,69 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "h1-999-42161-usdc-eth",
+      "label": "A2A: HyperEVM USDC -> Arbitrum ETH",
+      "path": "any-to-any",
+      "sourceChainId": 999,
+      "destinationChainId": 42161,
+      "inputToken": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+      "outputToken": "0x0000000000000000000000000000000000000000",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 18,
+      "slippageBps": 100
+    },
+    {
+      "id": "h2-999-8453-usdt0-wbtc",
+      "label": "A2A: HyperEVM USDT0 -> Base WBTC",
+      "path": "any-to-any",
+      "sourceChainId": 999,
+      "destinationChainId": 8453,
+      "inputToken": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+      "outputToken": "0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 8,
+      "slippageBps": 100
+    },
+    {
+      "id": "h7-42161-999-wbtc-usdt0",
+      "label": "A2A: Arbitrum WBTC -> HyperEVM USDT0",
+      "path": "any-to-any",
+      "sourceChainId": 42161,
+      "destinationChainId": 999,
+      "inputToken": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
+      "outputToken": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+      "amount": "0.0000128",
+      "inputDecimals": 8,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "h9-10-999-weth-usdt0",
+      "label": "A2A: Optimism WETH -> HyperEVM USDT0",
+      "path": "any-to-any",
+      "sourceChainId": 10,
+      "destinationChainId": 999,
+      "inputToken": "0x4200000000000000000000000000000000000006",
+      "outputToken": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+      "amount": "0.00043",
+      "inputDecimals": 18,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    }
+  ],
+  "expectedClaimants": {
+    "1399811149": "2SzFtTTGjtVWkAnqjdRXGCLyBohNz6fnwsT7NBtAPB6c",
+    "1": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "8453": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "42161": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "10": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "137": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "999": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F"
+  }
+}

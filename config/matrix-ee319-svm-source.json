@@ -1,0 +1,41 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "SRC-WSOL",
+      "label": "SOL WSOL -> BASE USDC (a2a source swap)",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 8453,
+      "inputToken": "So11111111111111111111111111111111111111112",
+      "outputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "0.01",
+      "inputDecimals": 9
+    },
+    {
+      "id": "SRC-JUP-SMALL",
+      "label": "SOL JUP small -> BASE USDC (a2a source swap)",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 8453,
+      "inputToken": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "outputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "0.2",
+      "inputDecimals": 6
+    },
+    {
+      "id": "SRC-BONK",
+      "label": "SOL BONK -> BASE USDC (a2a source swap)",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 8453,
+      "inputToken": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "outputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "50000",
+      "inputDecimals": 5
+    }
+  ]
+}

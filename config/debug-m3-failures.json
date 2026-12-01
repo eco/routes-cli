@@ -1,0 +1,32 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "DBG-OP-ETH",
+      "label": "USDC Optimism -> USDT Ethereum",
+      "path": "any-to-any",
+      "sourceChainId": 10,
+      "destinationChainId": 1,
+      "inputToken": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      "outputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "DBG-SONIC-ETH",
+      "label": "USDC Sonic -> USDT Ethereum",
+      "path": "any-to-any",
+      "sourceChainId": 146,
+      "destinationChainId": 1,
+      "inputToken": "0x29219dd400f2Bf60E5a23d13Be72B486D4038894",
+      "outputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    }
+  ]
+}

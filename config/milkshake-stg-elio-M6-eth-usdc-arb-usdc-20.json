@@ -1,0 +1,24 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "M6-eth-usdc-arb-usdc-20",
+      "label": "Eth USDC -> Arb USDC $20 (inventory, from Ethereum)",
+      "path": "no-swap",
+      "sourceChainId": 1,
+      "destinationChainId": 42161,
+      "inputToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "outputToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "amount": "20",
+      "slippageBps": 50
+    }
+  ],
+  "expectedClaimants": {
+    "1": "0x87eE1316e598466Ccb26a1e1F18dBba02939D5b5",
+    "137": "0x87eE1316e598466Ccb26a1e1F18dBba02939D5b5",
+    "42161": "0x87eE1316e598466Ccb26a1e1F18dBba02939D5b5"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "M3-01",
+      "label": "USDC Optimism -> USDT Ethereum",
+      "path": "any-to-any",
+      "sourceChainId": 10,
+      "destinationChainId": 1,
+      "inputToken": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      "outputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M3-02",
+      "label": "USDC Base -> USDT0 Arbitrum",
+      "path": "any-to-any",
+      "sourceChainId": 8453,
+      "destinationChainId": 42161,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M3-03",
+      "label": "USDC Arbitrum -> USDT0 HyperEVM",
+      "path": "any-to-any",
+      "sourceChainId": 42161,
+      "destinationChainId": 999,
+      "inputToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "outputToken": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M3-04",
+      "label": "USDC HyperEVM -> USDT0 Polygon",
+      "path": "any-to-any",
+      "sourceChainId": 999,
+      "destinationChainId": 137,
+      "inputToken": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+      "outputToken": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M3-05",
+      "label": "USDC Ethereum -> USDT0 Arbitrum",
+      "path": "any-to-any",
+      "sourceChainId": 1,
+      "destinationChainId": 42161,
+      "inputToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "outputToken": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M3-06",
+      "label": "USDC Polygon -> USDT Ethereum",
+      "path": "any-to-any",
+      "sourceChainId": 137,
+      "destinationChainId": 1,
+      "inputToken": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "outputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M3-07",
+      "label": "USDC Ronin -> USDT0 HyperEVM",
+      "path": "any-to-any",
+      "sourceChainId": 2020,
+      "destinationChainId": 999,
+      "inputToken": "0x0B7007c13325C48911F73A2daD5FA5dCBf808aDc",
+      "outputToken": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M3-08",
+      "label": "USDC Unichain -> USDT0 Polygon",
+      "path": "any-to-any",
+      "sourceChainId": 130,
+      "destinationChainId": 137,
+      "inputToken": "0x078D782b760474a361dDA0AF3839290b0EF57AD6",
+      "outputToken": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M3-09",
+      "label": "USDC Sonic -> USDT Ethereum",
+      "path": "any-to-any",
+      "sourceChainId": 146,
+      "destinationChainId": 1,
+      "inputToken": "0x29219dd400f2Bf60E5a23d13Be72B486D4038894",
+      "outputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M3-10",
+      "label": "USDC World Chain -> USDT0 Arbitrum",
+      "path": "any-to-any",
+      "sourceChainId": 480,
+      "destinationChainId": 42161,
+      "inputToken": "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1",
+      "outputToken": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    }
+  ]
+}

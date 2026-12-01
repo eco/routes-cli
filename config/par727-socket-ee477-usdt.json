@@ -1,0 +1,68 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "t1-1-8453-usdt-usdc",
+      "label": "A2A: Ethereum USDT -> Base USDC",
+      "path": "any-to-any",
+      "sourceChainId": 1,
+      "destinationChainId": 8453,
+      "inputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "outputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "t2-8453-1-usdc-usdt",
+      "label": "A2A: Base USDC -> Ethereum USDT",
+      "path": "any-to-any",
+      "sourceChainId": 8453,
+      "destinationChainId": 1,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "t3-10-42161-usdt-usdt0",
+      "label": "A2A: Optimism USDT -> Arbitrum USDT0",
+      "path": "any-to-any",
+      "sourceChainId": 10,
+      "destinationChainId": 42161,
+      "inputToken": "0x94b008aA00579c1307B0EF2c499aD98a8ce58e58",
+      "outputToken": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    },
+    {
+      "id": "t4-sol-8453-usdt-usdt",
+      "label": "A2A: Solana USDT -> Base USDT",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 8453,
+      "inputToken": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "outputToken": "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    }
+  ],
+  "expectedClaimants": {
+    "1399811149": "2SzFtTTGjtVWkAnqjdRXGCLyBohNz6fnwsT7NBtAPB6c",
+    "1": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "8453": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "42161": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "10": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "137": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F"
+  }
+}

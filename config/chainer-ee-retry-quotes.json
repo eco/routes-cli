@@ -1,0 +1,34 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "8453-1399811149-dest-swap",
+      "label": "Base USDC -> Solana WSOL",
+      "path": "dest-swap",
+      "sourceChainId": 8453,
+      "destinationChainId": 1399811149,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "So11111111111111111111111111111111111111112",
+      "amount": "2.5",
+      "inputDecimals": 6,
+      "outputDecimals": 9,
+      "slippageBps": 100
+    },
+    {
+      "id": "1399811149-8453-any-to-any",
+      "label": "Solana WSOL -> Base WETH",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 8453,
+      "inputToken": "So11111111111111111111111111111111111111112",
+      "outputToken": "0x4200000000000000000000000000000000000006",
+      "amount": "0.02",
+      "inputDecimals": 9,
+      "outputDecimals": 18,
+      "slippageBps": 100
+    }
+  ]
+}

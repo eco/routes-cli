@@ -1,0 +1,20 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1"
+  },
+  "pairs": [
+    {
+      "id": "STG-MONAD-USDC-AUSD-01",
+      "label": "Monad USDC -> AUSD (same-chain swap)",
+      "path": "local-swap",
+      "sourceChainId": 143,
+      "destinationChainId": 143,
+      "inputToken": "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+      "outputToken": "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
+      "amount": "0.25",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    }
+  ]
+}

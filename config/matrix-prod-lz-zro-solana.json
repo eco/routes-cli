@@ -1,0 +1,13 @@
+{
+  "pairs": [{
+    "id": "PROD-LZ-ZRO-SOLANA-MISSING-ATA",
+    "label": "Base 0.5 ZRO to Solana USDC with recipient ATA absent",
+    "path": "source-swap",
+    "sourceChainId": 8453,
+    "destinationChainId": 1399811149,
+    "inputToken": "0x6985884C4392D348587B19cb9eAAf157F13271cd",
+    "outputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "amount": "0.5",
+    "inputDecimals": 18
+  }]
+}

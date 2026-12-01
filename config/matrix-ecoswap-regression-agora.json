@@ -1,0 +1,112 @@
+{
+  "quoteActors": {
+    "evm": "0x3333333333333333333333333333333333333333",
+    "svm": "29U3zzVt2za3q4Wk6Qp7wYV2DgF9tcrKRnSv4t9nvXd5"
+  },
+  "pairs": [
+    {
+      "id": "A0001",
+      "label": "A0001 ethereum AUSD -> ethereum USDC",
+      "path": "source-swap",
+      "sourceChainId": 1,
+      "destinationChainId": 1,
+      "inputToken": "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
+      "outputToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "amount": "100",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "A0002",
+      "label": "A0002 ethereum USDC -> ethereum AUSD",
+      "path": "dest-swap",
+      "sourceChainId": 1,
+      "destinationChainId": 1,
+      "inputToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "outputToken": "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
+      "amount": "100",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "A0003",
+      "label": "A0003 ethereum AUSD -> ethereum USDT",
+      "path": "any-to-any",
+      "sourceChainId": 1,
+      "destinationChainId": 1,
+      "inputToken": "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
+      "outputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "amount": "100",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "A0004",
+      "label": "A0004 ethereum USDT -> ethereum AUSD",
+      "path": "any-to-any",
+      "sourceChainId": 1,
+      "destinationChainId": 1,
+      "inputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "outputToken": "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
+      "amount": "100",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "A0005",
+      "label": "A0005 monad AUSD -> monad USDC",
+      "path": "source-swap",
+      "sourceChainId": 143,
+      "destinationChainId": 143,
+      "inputToken": "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
+      "outputToken": "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+      "amount": "100",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "A0006",
+      "label": "A0006 monad USDC -> monad AUSD",
+      "path": "dest-swap",
+      "sourceChainId": 143,
+      "destinationChainId": 143,
+      "inputToken": "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+      "outputToken": "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
+      "amount": "100",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "A0007",
+      "label": "A0007 monad AUSD -> monad USDT0",
+      "path": "any-to-any",
+      "sourceChainId": 143,
+      "destinationChainId": 143,
+      "inputToken": "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
+      "outputToken": "0xe7cd86e13AC4309349F30B3435a9d337750fC82D",
+      "amount": "100",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "A0008",
+      "label": "A0008 monad USDT0 -> monad AUSD",
+      "path": "any-to-any",
+      "sourceChainId": 143,
+      "destinationChainId": 143,
+      "inputToken": "0xe7cd86e13AC4309349F30B3435a9d337750fC82D",
+      "outputToken": "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
+      "amount": "100",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    }
+  ]
+}

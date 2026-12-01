@@ -1,0 +1,164 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "M4-01",
+      "label": "USDT Ethereum -> USDC Base",
+      "path": "any-to-any",
+      "sourceChainId": 1,
+      "destinationChainId": 8453,
+      "inputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "outputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M4-02",
+      "label": "USDT0 Arbitrum -> USDC Optimism",
+      "path": "any-to-any",
+      "sourceChainId": 42161,
+      "destinationChainId": 10,
+      "inputToken": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "outputToken": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M4-03",
+      "label": "USDT0 HyperEVM -> USDC Base",
+      "path": "any-to-any",
+      "sourceChainId": 999,
+      "destinationChainId": 8453,
+      "inputToken": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+      "outputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M4-04",
+      "label": "USDT0 Polygon -> USDC Optimism",
+      "path": "any-to-any",
+      "sourceChainId": 137,
+      "destinationChainId": 10,
+      "inputToken": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+      "outputToken": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M4-05",
+      "label": "USDT Ethereum -> USDC Arbitrum",
+      "path": "any-to-any",
+      "sourceChainId": 1,
+      "destinationChainId": 42161,
+      "inputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "outputToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M4-07",
+      "label": "USDT0 HyperEVM -> USDC Polygon",
+      "path": "any-to-any",
+      "sourceChainId": 999,
+      "destinationChainId": 137,
+      "inputToken": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+      "outputToken": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M4-08",
+      "label": "USDT0 Polygon -> USDC HyperEVM",
+      "path": "any-to-any",
+      "sourceChainId": 137,
+      "destinationChainId": 999,
+      "inputToken": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+      "outputToken": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M4-10",
+      "label": "USDT Ethereum -> USDC Sonic",
+      "path": "any-to-any",
+      "sourceChainId": 1,
+      "destinationChainId": 146,
+      "inputToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "outputToken": "0x29219dd400f2Bf60E5a23d13Be72B486D4038894",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M4-11",
+      "label": "USDT Solana -> USDC Base",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 8453,
+      "inputToken": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "outputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M4-12",
+      "label": "USDT Solana -> USDC Optimism",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 10,
+      "inputToken": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "outputToken": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M4-13",
+      "label": "USDT Solana -> USDC Arbitrum",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 42161,
+      "inputToken": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "outputToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M4-14",
+      "label": "USDT Solana -> USDC Polygon",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 137,
+      "inputToken": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "outputToken": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    },
+    {
+      "id": "M4-15",
+      "label": "USDT Solana -> USDC HyperEVM",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 999,
+      "inputToken": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "outputToken": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+      "amount": "1",
+      "inputDecimals": 6,
+      "slippageBps": 50
+    }
+  ]
+}

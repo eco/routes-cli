@@ -1,0 +1,24 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "swapcctp-sol-usdt-8453-usdc",
+      "label": "Solana USDT -> Base USDC (swap-cctp top-up)",
+      "path": "source-swap",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 8453,
+      "inputToken": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "outputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "0.25",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    }
+  ],
+  "expectedClaimants": {
+    "1399811149": "2SzFtTTGjtVWkAnqjdRXGCLyBohNz6fnwsT7NBtAPB6c"
+  }
+}

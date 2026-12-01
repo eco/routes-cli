@@ -1,0 +1,24 @@
+{
+  "quoteActors": {
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "sponsored-swap-sol-usdt-usdc",
+      "label": "Solana USDT -> Solana USDC (sponsored swap)",
+      "path": "source-swap",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 1399811149,
+      "inputToken": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "outputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50,
+      "expectedClaimant": "3GbfLLfRChvu9zxq6qi1vcaath2MfWxamUy9EwkEoVE4"
+    }
+  ],
+  "expectedClaimants": {
+    "1399811149": "2SzFtTTGjtVWkAnqjdRXGCLyBohNz6fnwsT7NBtAPB6c"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1"
+  },
+  "pairs": [
+    {
+      "id": "canary-8453-1-usdc",
+      "label": "Base USDC -> Ethereum USDC (canary top-up)",
+      "path": "no-swap",
+      "sourceChainId": 8453,
+      "destinationChainId": 1,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    }
+  ],
+  "expectedClaimants": {
+    "8453": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "1": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F"
+  }
+}

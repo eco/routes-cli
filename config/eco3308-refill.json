@@ -1,0 +1,30 @@
+{
+ "quoteActors": {
+  "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+  "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+ },
+ "expectedClaimants": {
+  "1": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+  "42161": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+  "137": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+  "999": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+  "1399811149": "2SzFtTTGjtVWkAnqjdRXGCLyBohNz6fnwsT7NBtAPB6c",
+  "10": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+  "8453": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F"
+ },
+ "pairs": [
+  {
+   "id": "R1-op-refill",
+   "label": "OP USDT0 -> ARB USDC (refill solver OP USDT0)",
+   "path": "no-swap",
+   "sourceChainId": 10,
+   "destinationChainId": 42161,
+   "inputToken": "0x01bFF41798a0BcF287b996046Ca68b395DbC1071",
+   "outputToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+   "amount": "5",
+   "inputDecimals": 6,
+   "outputDecimals": 6,
+   "slippageBps": 100
+  }
+ ]
+}

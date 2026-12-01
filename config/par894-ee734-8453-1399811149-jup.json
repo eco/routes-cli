@@ -1,0 +1,25 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "8453-1399811149-weth-jup",
+      "label": "Base WETH -> Solana JUP (PAR-894 EcoSwap flash leg C)",
+      "path": "any-to-any",
+      "sourceChainId": 8453,
+      "destinationChainId": 1399811149,
+      "inputToken": "0x4200000000000000000000000000000000000006",
+      "outputToken": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "amount": "0.0033",
+      "inputDecimals": 18,
+      "outputDecimals": 6,
+      "slippageBps": 300
+    }
+  ],
+  "expectedClaimants": {
+    "1399811149": "2SzFtTTGjtVWkAnqjdRXGCLyBohNz6fnwsT7NBtAPB6c",
+    "8453": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F"
+  }
+}

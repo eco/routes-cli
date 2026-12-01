@@ -1,0 +1,132 @@
+{
+ "quoteActors": {
+  "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+  "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+ },
+ "expectedClaimants": {
+  "1": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+  "42161": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+  "137": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+  "999": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+  "1399811149": "2SzFtTTGjtVWkAnqjdRXGCLyBohNz6fnwsT7NBtAPB6c"
+ },
+ "pairs": [
+  {
+   "id": "A2-pol-usdt0",
+   "label": "POL USDT0 -> OP USDT0",
+   "path": "no-swap",
+   "sourceChainId": 137,
+   "destinationChainId": 10,
+   "inputToken": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+   "outputToken": "0x01bFF41798a0BcF287b996046Ca68b395DbC1071",
+   "amount": "1",
+   "inputDecimals": 6,
+   "outputDecimals": 6,
+   "slippageBps": 100
+  },
+  {
+   "id": "A3-hyperevm-usdt0",
+   "label": "HyperEVM USDT0 -> OP USDT0",
+   "path": "no-swap",
+   "sourceChainId": 999,
+   "destinationChainId": 10,
+   "inputToken": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+   "outputToken": "0x01bFF41798a0BcF287b996046Ca68b395DbC1071",
+   "amount": "1",
+   "inputDecimals": 6,
+   "outputDecimals": 6,
+   "slippageBps": 100
+  },
+  {
+   "id": "A4-eth-usdt",
+   "label": "ETH USDT -> OP USDT0",
+   "path": "no-swap",
+   "sourceChainId": 1,
+   "destinationChainId": 10,
+   "inputToken": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+   "outputToken": "0x01bFF41798a0BcF287b996046Ca68b395DbC1071",
+   "amount": "1",
+   "inputDecimals": 6,
+   "outputDecimals": 6,
+   "slippageBps": 100
+  },
+  {
+   "id": "A5-eth-usdc",
+   "label": "ETH USDC -> OP USDT0 (LiFi)",
+   "path": "source-swap",
+   "sourceChainId": 1,
+   "destinationChainId": 10,
+   "inputToken": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "outputToken": "0x01bFF41798a0BcF287b996046Ca68b395DbC1071",
+   "amount": "1",
+   "inputDecimals": 6,
+   "outputDecimals": 6,
+   "slippageBps": 100
+  },
+  {
+   "id": "A6-arb-eth",
+   "label": "ARB native ETH -> OP USDT0 (LiFi)",
+   "path": "source-swap",
+   "sourceChainId": 42161,
+   "destinationChainId": 10,
+   "inputToken": "0x0000000000000000000000000000000000000000",
+   "outputToken": "0x01bFF41798a0BcF287b996046Ca68b395DbC1071",
+   "amount": "0.0006",
+   "inputDecimals": 18,
+   "outputDecimals": 6,
+   "slippageBps": 100
+  },
+  {
+   "id": "A7-arb-weth",
+   "label": "ARB WETH -> OP USDT0 (LiFi)",
+   "path": "source-swap",
+   "sourceChainId": 42161,
+   "destinationChainId": 10,
+   "inputToken": "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+   "outputToken": "0x01bFF41798a0BcF287b996046Ca68b395DbC1071",
+   "amount": "0.0006",
+   "inputDecimals": 18,
+   "outputDecimals": 6,
+   "slippageBps": 100
+  },
+  {
+   "id": "A8-sol-usdc",
+   "label": "SOL USDC -> OP USDT0 (Jupiter)",
+   "path": "source-swap",
+   "sourceChainId": 1399811149,
+   "destinationChainId": 10,
+   "inputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "outputToken": "0x01bFF41798a0BcF287b996046Ca68b395DbC1071",
+   "amount": "1",
+   "inputDecimals": 6,
+   "outputDecimals": 6,
+   "slippageBps": 100
+  },
+  {
+   "id": "A9-sol-sol",
+   "label": "SOL native SOL -> OP USDT0 (Jupiter)",
+   "path": "source-swap",
+   "sourceChainId": 1399811149,
+   "destinationChainId": 10,
+   "inputToken": "11111111111111111111111111111111",
+   "outputToken": "0x01bFF41798a0BcF287b996046Ca68b395DbC1071",
+   "amount": "0.015",
+   "inputDecimals": 9,
+   "outputDecimals": 6,
+   "slippageBps": 100
+  },
+  {
+   "id": "A10-sol-wsol",
+   "label": "SOL wSOL -> OP USDT0 (Jupiter)",
+   "path": "source-swap",
+   "sourceChainId": 1399811149,
+   "destinationChainId": 10,
+   "inputToken": "So11111111111111111111111111111111111111112",
+   "outputToken": "0x01bFF41798a0BcF287b996046Ca68b395DbC1071",
+   "amount": "0.0027",
+   "inputDecimals": 9,
+   "outputDecimals": 6,
+   "slippageBps": 100
+  }
+ ]
+}

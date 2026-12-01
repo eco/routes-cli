@@ -1,0 +1,41 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "SAUCE-SVM-LOCAL",
+      "label": "SOL USDC -> USDG (local a2a, Sauce SVM)",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 1399811149,
+      "inputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "outputToken": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+      "amount": "1",
+      "inputDecimals": 6
+    },
+    {
+      "id": "SAUCE-SVM-SOURCE",
+      "label": "SOL JUP -> BASE USDC (a2a source swap on SVM)",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 8453,
+      "inputToken": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "outputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1",
+      "inputDecimals": 6
+    },
+    {
+      "id": "SAUCE-SVM-DEST",
+      "label": "BASE USDC -> SOL JUP (destination swap on SVM)",
+      "path": "any-to-any",
+      "sourceChainId": 8453,
+      "destinationChainId": 1399811149,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "amount": "1",
+      "inputDecimals": 6
+    }
+  ]
+}

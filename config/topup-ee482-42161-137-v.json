@@ -1,0 +1,24 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1"
+  },
+  "pairs": [
+    {
+      "id": "topup-42161-137-usdc",
+      "label": "Arbitrum USDC -> Polygon USDC (funded top-up)",
+      "path": "no-swap",
+      "sourceChainId": 42161,
+      "destinationChainId": 137,
+      "inputToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "outputToken": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 50
+    }
+  ],
+  "expectedClaimants": {
+    "42161": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "137": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F"
+  }
+}

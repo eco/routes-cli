@@ -1,0 +1,29 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "s1-8453-42161-usdc-usdc",
+      "label": "Stitch: Base USDC -> Arbitrum USDC",
+      "path": "no-swap",
+      "sourceChainId": 8453,
+      "destinationChainId": 42161,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "amount": "1",
+      "inputDecimals": 6,
+      "outputDecimals": 6,
+      "slippageBps": 100
+    }
+  ],
+  "expectedClaimants": {
+    "1399811149": "2SzFtTTGjtVWkAnqjdRXGCLyBohNz6fnwsT7NBtAPB6c",
+    "1": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "8453": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "42161": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "10": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F",
+    "137": "0x5e92F1d3AAb9e8d504A61B3FfBc14c6184e1162F"
+  }
+}

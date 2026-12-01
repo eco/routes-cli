@@ -1,0 +1,19 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "LOCAL-USDC-TO-NATIVE-SOL",
+      "label": "SOL USDC -> native SOL (local user-funded Jupiter)",
+      "path": "any-to-any",
+      "sourceChainId": 1399811149,
+      "destinationChainId": 1399811149,
+      "inputToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "outputToken": "11111111111111111111111111111111",
+      "amount": "0.1",
+      "inputDecimals": 6
+    }
+  ]
+}

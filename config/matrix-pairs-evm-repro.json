@@ -1,0 +1,19 @@
+{
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "expectedClaimants": {
+    "8453": "0x7d0f67D6b98C174406F018A932e9AbA80e6F52fE"
+  },
+  "pairs": [
+    {
+      "label": "Base USDC->AUSD (Agora)",
+      "chainId": 8453,
+      "inputToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "outputToken": "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
+      "amount": "0.1",
+      "inputDecimals": 6
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "expectedClaimants": {
+    "8453": "0xeC00008537c1F26E739486BCFCC818d81234d5aD",
+    "42161": "0xeC00008537c1F26E739486BCFCC818d81234d5aD",
+    "1399811149": "EcoLAP7GStetXHQa3R1UcKb2iBbodpwcSajQkiJKgF2U"
+  },
+  "quoteActors": {
+    "evm": "0x62b2Ac83E0C8666d9bE4e75B99C0E96c822d23E1",
+    "svm": "3vvcFp6rUuTrrYK7SSqQKeYYiwvZXWmMnmgLfXDKgAu6"
+  },
+  "pairs": [
+    {
+      "id": "LA2A-2",
+      "label": "ARB USDT0 -> USDC (local a2a)",
+      "path": "any-to-any",
+      "sourceChainId": 42161,
+      "destinationChainId": 42161,
+      "inputToken": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "outputToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "amount": "0.5",
+      "inputDecimals": 6
+    }
+  ]
+}
