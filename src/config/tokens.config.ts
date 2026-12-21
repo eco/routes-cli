@@ -50,9 +50,6 @@ export const TOKEN_CONFIGS: Record<string, TokenConfig> = {
       '999': AddressNormalizer.normalizeEvm(
         '0xb88339CB7199b77E23DB6E890353E22632Ba630f' as EvmAddress
       ), // Hyperevm
-      '2020': AddressNormalizer.normalizeEvm(
-        '0x0b7007c13325c48911f73a2dad5fa5dcbf808adc' as EvmAddress
-      ), // Runin
       '42161': AddressNormalizer.normalizeEvm(
         '0xaf88d065e77c8cC2239327C5EDb3A432268e5831' as EvmAddress
       ), // Arbitrum
@@ -195,9 +192,6 @@ export const TOKEN_CONFIGS: Record<string, TokenConfig> = {
       '8453': AddressNormalizer.normalizeEvm(
         '0x4200000000000000000000000000000000000006' as EvmAddress
       ), // Base
-      '2020': AddressNormalizer.normalizeEvm(
-        '0xc99a6a985ed2cac1ef41640596c5a5f9f4e19ef5' as EvmAddress
-      ), // Ronin WETH
     },
   },
 };

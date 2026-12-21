@@ -142,7 +142,7 @@ Chain listing, API quotes and offline dry-runs do not require an RPC endpoint.
 |----------|----------|-------------|
 | `EVM_PRIVATE_KEY` | For EVM chains | EVM wallet private key (`0x…`) |
 | `SVM_PRIVATE_KEY` | For Solana | Solana wallet key (base58, array, or bytes) |
-| `EVM_RPC_URL_<CHAIN_ID>` | For EVM operations | Dedicated per-chain RPC; e.g. `EVM_RPC_URL_2020` for Ronin. Takes precedence over `EVM_RPC_URL` |
+| `EVM_RPC_URL_<CHAIN_ID>` | For EVM operations | Dedicated per-chain RPC; e.g. `EVM_RPC_URL_8453` for Base. Takes precedence over `EVM_RPC_URL` |
 | `EVM_RPC_URL` | If no per-chain URL | Explicit EVM RPC endpoint; ensure it serves the chain being used |
 | `TVM_RPC_URL` | For Tron operations | Dedicated Tron RPC endpoint |
 | `SVM_RPC_URL` | For Solana operations | Dedicated Solana RPC endpoint |

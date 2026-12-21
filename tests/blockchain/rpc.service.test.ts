@@ -12,7 +12,7 @@ import { ChainConfig, ChainType } from '@/shared/types';
 
 jest.mock('@/blockchain/evm/evm.publisher');
 
-const ronin = RAW_CHAIN_CONFIGS.find(chain => chain.id === 2020n)! as ChainConfig;
+const hyperEvm = RAW_CHAIN_CONFIGS.find(chain => chain.id === 999n)! as ChainConfig;
 
 function service(env: Record<string, string> = {}): RpcService {
   return new RpcService(new ConfigService(new NestConfigService(EnvSchema.parse(env))));
@@ -56,29 +56,29 @@ describe('RPC selection never silently uses public endpoints', () => {
     }
   );
 
-  it('uses the configured Ronin endpoint instead of the catalog public default', () => {
-    process.env.EVM_RPC_URL_2020 = 'https://ronin.private.example/rpc';
-    expect(service().getUrl(ronin)).toBe('https://ronin.private.example/rpc');
+  it('uses the configured HyperEVM endpoint instead of the catalog public default', () => {
+    process.env.EVM_RPC_URL_999 = 'https://hyperevm.private.example/rpc';
+    expect(service().getUrl(hyperEvm)).toBe('https://hyperevm.private.example/rpc');
   });
 
-  it('blocks Ronin publisher construction before a network client exists', () => {
+  it('blocks HyperEVM publisher construction before a network client exists', () => {
     const factory = new PublisherFactory(
       {} as ChainRegistryService,
       service(),
       {} as ChainsService
     );
-    expect(() => factory.create(ronin)).toThrow(/No RPC configured for Ronin/);
+    expect(() => factory.create(hyperEvm)).toThrow(/No RPC configured for HyperEVM/);
     expect(EvmPublisher).not.toHaveBeenCalled();
   });
 
   it('constructs the publisher with the operator endpoint', () => {
-    process.env.EVM_RPC_URL_2020 = 'https://ronin.private.example/rpc';
+    process.env.EVM_RPC_URL_999 = 'https://hyperevm.private.example/rpc';
     const registry = {} as ChainRegistryService;
     const chains = {} as ChainsService;
-    new PublisherFactory(registry, service(), chains).create(ronin);
+    new PublisherFactory(registry, service(), chains).create(hyperEvm);
     expect(EvmPublisher).toHaveBeenCalledTimes(1);
     expect(EvmPublisher).toHaveBeenCalledWith(
-      'https://ronin.private.example/rpc',
+      'https://hyperevm.private.example/rpc',
       registry,
       chains
     );
@@ -90,39 +90,39 @@ describe('RPC selection never silently uses public endpoints', () => {
     [ChainType.TVM, 'TVM_RPC_URL'],
   ])('uses an explicit private primary for %s', (type, variable) => {
     expect(
-      service({ [variable]: 'https://dedicated.example/rpc' }).getUrl({ ...ronin, type })
+      service({ [variable]: 'https://dedicated.example/rpc' }).getUrl({ ...hyperEvm, type })
     ).toBe('https://dedicated.example/rpc');
   });
 
   it('prefers the per-chain endpoint over the EVM-wide endpoint', () => {
-    process.env.EVM_RPC_URL_2020 = 'https://ronin.private.example/rpc';
-    expect(service({ EVM_RPC_URL: 'https://evm.private.example/rpc' }).getUrl(ronin)).toBe(
-      'https://ronin.private.example/rpc'
+    process.env.EVM_RPC_URL_999 = 'https://hyperevm.private.example/rpc';
+    expect(service({ EVM_RPC_URL: 'https://evm.private.example/rpc' }).getUrl(hyperEvm)).toBe(
+      'https://hyperevm.private.example/rpc'
     );
   });
 
   it('rejects an empty per-chain value without falling back to the catalog', () => {
-    process.env.EVM_RPC_URL_2020 = '   ';
-    expect(() => service().getUrl(ronin)).toThrow(/RPC.*configured/i);
+    process.env.EVM_RPC_URL_999 = '   ';
+    expect(() => service().getUrl(hyperEvm)).toThrow(/RPC.*configured/i);
   });
 
   it('rejects known public RPCs even when explicitly configured', () => {
-    process.env.EVM_RPC_URL_2020 = ronin.rpcUrl;
-    expect(() => service().getUrl(ronin)).toThrow(/public RPC/i);
+    process.env.EVM_RPC_URL_999 = hyperEvm.rpcUrl;
+    expect(() => service().getUrl(hyperEvm)).toThrow(/public RPC/i);
   });
 
   it('rejects a public host with a trailing DNS dot or query', () => {
-    const publicUrl = new URL(ronin.rpcUrl);
+    const publicUrl = new URL(hyperEvm.rpcUrl);
     publicUrl.hostname += '.';
     publicUrl.search = '?key=synthetic-secret';
-    process.env.EVM_RPC_URL_2020 = publicUrl.toString();
-    expect(() => service().getUrl(ronin)).toThrow(/public RPC/i);
+    process.env.EVM_RPC_URL_999 = publicUrl.toString();
+    expect(() => service().getUrl(hyperEvm)).toThrow(/public RPC/i);
   });
 
   it('does not expose credentials in invalid endpoint errors', () => {
-    process.env.EVM_RPC_URL_2020 = 'not-a-url/secret-provider-key';
+    process.env.EVM_RPC_URL_999 = 'not-a-url/secret-provider-key';
     try {
-      service().getUrl(ronin);
+      service().getUrl(hyperEvm);
       throw new Error('endpoint was accepted');
     } catch (error) {
       expect(String(error)).toMatch(/invalid RPC/i);
@@ -133,27 +133,27 @@ describe('RPC selection never silently uses public endpoints', () => {
   it.each([ChainType.EVM, ChainType.SVM, ChainType.TVM])(
     'does not create an implicit secondary endpoint for %s',
     type => {
-      expect(service().getFallbackUrl({ ...ronin, type })).toBeUndefined();
+      expect(service().getFallbackUrl({ ...hyperEvm, type })).toBeUndefined();
     }
   );
 
   it('retains an explicit private secondary endpoint', () => {
     expect(
       service({ SVM_RPC_URL_2: 'https://solana.private.example/rpc' }).getFallbackUrl({
-        ...ronin,
+        ...hyperEvm,
         type: ChainType.SVM,
       })
     ).toBe('https://solana.private.example/rpc');
   });
 
   it.each([
-    ['EVM_RPC_URL_2', ChainType.EVM, ronin.rpcUrl],
+    ['EVM_RPC_URL_2', ChainType.EVM, hyperEvm.rpcUrl],
     ['TVM_RPC_URL_2', ChainType.TVM, 'https://tron.publicnode.com'],
     ['SVM_RPC_URL_2', ChainType.SVM, 'https://solana.publicnode.com'],
   ])('rejects an explicitly configured public secondary endpoint via %s', (variable, type, url) => {
     expect(() =>
       service({ [variable]: url }).getFallbackUrl({
-        ...ronin,
+        ...hyperEvm,
         type,
       })
     ).toThrow(/public RPC/i);
