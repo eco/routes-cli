@@ -1005,7 +1005,6 @@ pnpm docs             # typedoc → GitHub Pages
 | Base | 8453 | EVM | `0xEC000769...` | https://mainnet.base.org |
 | Arbitrum | 42161 | EVM | `0xEC000769...` | viem default |
 | Polygon | 137 | EVM | `0xEC000769...` | https://polygon.drpc.org |
-| Ronin | 2020 | EVM | — | viem default |
 | Hyper EVM | 999 | EVM | — | viem default |
 | Unichain | 130 | EVM | — | viem default |
 | World Chain | 480 | EVM | — | viem default |
@@ -1029,7 +1028,7 @@ pnpm docs             # typedoc → GitHub Pages
 
 | Symbol | Decimals | Chains |
 |--------|----------|--------|
-| USDC | 6 | ETH, OP, Base, Polygon, Arbitrum, HyperEVM, Ronin, Arc, Unichain, World Chain, Base Sepolia, OP Sepolia, Plasma Testnet, Sepolia, Solana mainnet/devnet |
+| USDC | 6 | ETH, OP, Base, Polygon, Arbitrum, HyperEVM, Arc, Unichain, World Chain, Base Sepolia, OP Sepolia, Plasma Testnet, Sepolia, Solana mainnet/devnet |
 | USDT | 6 | ETH, OP, Base, Tron mainnet/shasta, HyperEVM, Solana mainnet |
 
 ---

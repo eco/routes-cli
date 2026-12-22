@@ -1,13 +1,4 @@
-import {
-  arbitrum,
-  hyperEvm,
-  mainnet,
-  plasma,
-  polygon,
-  ronin,
-  unichain,
-  worldchain,
-} from 'viem/chains';
+import { arbitrum, hyperEvm, mainnet, plasma, polygon, unichain, worldchain } from 'viem/chains';
 
 import { ChainType, ProverType } from '@/shared/types';
 
@@ -87,14 +78,6 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     portalAddress: V2_12_PORTAL,
     provers: { Hyperlane: V2_12_HYPER_PROVER },
     nativeCurrency: polygon.nativeCurrency,
-  },
-  {
-    id: BigInt(ronin.id),
-    name: ronin.name,
-    type: ChainType.EVM,
-    env: 'production',
-    rpcUrl: ronin.rpcUrls.default.http[0],
-    nativeCurrency: ronin.nativeCurrency,
   },
   {
     id: BigInt(hyperEvm.id),
