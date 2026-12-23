@@ -248,7 +248,7 @@ export class PublishCommand extends CommandRunner {
 
   @Option({
     flags: '--prover-type <name>',
-    description: "Prover type to use (e.g. 'LayerZero', 'Hyperlane')",
+    description: "Prover type to use (e.g. 'Aggregator', 'LayerZero')",
   })
   parseProverType(val: string): string {
     return val;

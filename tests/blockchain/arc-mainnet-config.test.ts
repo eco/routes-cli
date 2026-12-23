@@ -3,7 +3,7 @@
  *
  * Arc is Circle's L1: the native gas token is USDC (18 decimals at the native layer) and the
  * ERC-20 view of it is the 6-decimal precompile at 0x3600…0000. Since eco-routes v2.12 the
- * Portal and HyperProver sit at the same CREATE3 addresses as on every other v2.12 EVM chain.
+ * Portal sits at the same CREATE3 address as on every other v2.12 EVM chain.
  */
 
 import { RAW_CHAIN_CONFIGS } from '@/blockchain/chains.config';
@@ -23,9 +23,9 @@ describe('Arc mainnet (5042) configuration', () => {
     expect(arc!.nativeCurrency).toEqual({ name: 'USDC', symbol: 'USDC', decimals: 18 });
   });
 
-  it('points at the v2.12 Portal and HyperProver', () => {
+  it('points at the v2.12 Portal and the protocol v5 AggregatorProver', () => {
     expect(arc!.portalAddress).toBe('0xEC000769A73b70e16f361a442292500b3BCf4A85');
-    expect(arc!.provers).toEqual({ Hyperlane: '0xEC08fb4647f3f50d1162a578d481266687C60fc5' });
+    expect(arc!.provers).toEqual({ Aggregator: '0xec0a80143b27013F6f4BD694A92A8c59765B851b' });
   });
 
   it('maps USDC on Arc to the native-backed ERC-20 precompile', () => {

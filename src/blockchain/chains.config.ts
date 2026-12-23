@@ -17,7 +17,11 @@ export interface RawChainConfig {
 // EVM chain. Must match the generation the production solvers run — a solver
 // cannot fill an intent published on another Portal generation.
 const V2_12_PORTAL = '0xEC000769A73b70e16f361a442292500b3BCf4A85';
-const V2_12_HYPER_PROVER = '0xEC08fb4647f3f50d1162a578d481266687C60fc5';
+
+// Protocol v5 AggregatorProvers, the only prover the production solvers accept by name on these
+// source chains. Ethereum and Base share one deployment, the other chains another.
+const V5_AGGREGATOR = '0xec0a80143b27013F6f4BD694A92A8c59765B851b';
+const V5_AGGREGATOR_ETHEREUM_BASE = '0xeC05E4851F6e3c8d260917c88bd244388449ba3B';
 
 export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
   // EVM - Production
@@ -28,7 +32,7 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     env: 'production',
     rpcUrl: 'https://ethereum-rpc.publicnode.com',
     portalAddress: V2_12_PORTAL,
-    provers: { Hyperlane: V2_12_HYPER_PROVER },
+    provers: { Aggregator: V5_AGGREGATOR_ETHEREUM_BASE },
     nativeCurrency: mainnet.nativeCurrency,
   },
   {
@@ -38,7 +42,7 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     env: 'production',
     rpcUrl: 'https://mainnet.optimism.io',
     portalAddress: V2_12_PORTAL,
-    provers: { Hyperlane: V2_12_HYPER_PROVER },
+    provers: { Aggregator: V5_AGGREGATOR },
     nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
   },
   {
@@ -49,13 +53,14 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     rpcUrl: 'https://mainnet.base.org',
     portalAddress: V2_12_PORTAL,
     provers: {
-      Hyperlane: V2_12_HYPER_PROVER,
-      // Tron<>EVM Polymer corridor endpoint. The same CREATE3 prover exists on
-      // every v2.12 EVM chain but is deliberately not listed elsewhere: a
-      // second common prover type between two EVM chains would break the
+      Aggregator: V5_AGGREGATOR_ETHEREUM_BASE,
+      // Tron<>Base corridor endpoint: the same prover under its own type. Tron
+      // opens only Base and Ethereum on v5, so a type shared with every chain
+      // would auto-select a prover on lanes no solver fills. Ethereum does not
+      // list it: a second common type with Base would break the
       // single-common-prover auto-selection in the manual fallback. Use
-      // --prover-address 0xEC0DeD08... on those chains if needed.
-      Polymer: '0xEC0DeD087Ee6C55991Bb4D4567ca1134c5353Ed6',
+      // --prover-address for Tron<>Ethereum.
+      TronAggregator: V5_AGGREGATOR_ETHEREUM_BASE,
     },
     nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
   },
@@ -66,7 +71,7 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     env: 'production',
     rpcUrl: arbitrum.rpcUrls.default.http[0],
     portalAddress: V2_12_PORTAL,
-    provers: { Hyperlane: V2_12_HYPER_PROVER },
+    provers: { Aggregator: V5_AGGREGATOR },
     nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
   },
   {
@@ -76,7 +81,7 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     env: 'production',
     rpcUrl: 'https://polygon.drpc.org',
     portalAddress: V2_12_PORTAL,
-    provers: { Hyperlane: V2_12_HYPER_PROVER },
+    provers: { Aggregator: V5_AGGREGATOR },
     nativeCurrency: polygon.nativeCurrency,
   },
   {
@@ -122,7 +127,7 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     env: 'production',
     rpcUrl: 'https://rpc.mainnet.arc.io',
     portalAddress: V2_12_PORTAL,
-    provers: { Hyperlane: V2_12_HYPER_PROVER },
+    provers: { Aggregator: V5_AGGREGATOR },
     nativeCurrency: { name: 'USDC', symbol: 'USDC', decimals: 18 },
   },
   // EVM - Development
@@ -192,11 +197,11 @@ export const RAW_CHAIN_CONFIGS: RawChainConfig[] = [
     type: ChainType.TVM,
     env: 'production',
     rpcUrl: 'https://api.trongrid.io',
-    // v2.12 Tron<>EVM Polymer corridor. Portal and prover must stay paired: a
+    // v2.12 Portal with the protocol v5 AggregatorProver. Portal and prover must stay paired: a
     // prover's PORTAL() is immutable, so an older-generation prover (e.g. the
     // v2.6 TLvVHqZZ... bound to TT6jKgnB...) cannot prove v2.12 intents.
     portalAddress: 'TDYD42VmbScmqYkqG97aLgRN74Dqq9Fuva',
-    provers: { Polymer: 'TU42qLG4ixTZ56jYFVAke32DmTcEkiU4zv' },
+    provers: { TronAggregator: 'TEcoiUNEWKY2rWw8uRa438T9GJ4Dd2z6Wf' },
     nativeCurrency: { name: 'Tron', symbol: 'TRX', decimals: 6 },
   },
   {
