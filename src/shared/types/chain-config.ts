@@ -1,7 +1,13 @@
 import { ChainType } from './intent.interface';
 import { UniversalAddress } from './universal-address';
 
-export const PROVER_TYPES = ['LayerZero', 'Hyperlane', 'Polymer'] as const;
+export const PROVER_TYPES = [
+  'LayerZero',
+  'Hyperlane',
+  'Polymer',
+  'Aggregator',
+  'TronAggregator',
+] as const;
 export type ProverType = (typeof PROVER_TYPES)[number];
 
 export interface ChainConfig {

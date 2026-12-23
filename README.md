@@ -104,7 +104,7 @@ This is powered by the [Eco Routes Protocol](https://github.com/eco/eco-routes/)
 | `--recipient` | | Recipient address on the destination chain |
 | `--portal-address` | | Portal contract address on the source chain |
 | `--prover-address` | | Prover contract address on the source chain |
-| `--prover-type <name>` | | Prover type to use (e.g. `LayerZero`, `Hyperlane`) |
+| `--prover-type <name>` | | Prover type to use (e.g. `Aggregator`, `LayerZero`) |
 | `--dry-run` | | Validate and preview without broadcasting |
 | `--yes` | `-y` | Skip the confirmation prompt (required for a non-interactive publish) |
 | `--json` | | Machine-readable output: one JSON object on stdout, human logs on stderr |
