@@ -24,6 +24,14 @@ describe('chains without a v2.12 deployment', () => {
   });
 });
 
+describe('retired chains', () => {
+  it('no token resolves on Ronin (2020)', () => {
+    for (const token of Object.values(TOKEN_CONFIGS)) {
+      expect(getTokenAddress(token.symbol, 2020n)).toBeUndefined();
+    }
+  });
+});
+
 describe('USDT0', () => {
   it.each([
     ['Unichain', 130n],

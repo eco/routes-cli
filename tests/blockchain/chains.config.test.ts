@@ -6,6 +6,7 @@
  *  - the newly-added production EVM chains (Unichain, World Chain, Plasma)
  *    resolve by both name and numeric id
  *  - chains without an eco-routes v2.12 deployment are not configured
+ *  - retired chains (Ronin) are not configured and do not resolve
  *  - every production EVM chain id in RAW_CHAIN_CONFIGS resolves to a real
  *    chain in `viem/chains` — this is exactly what EvmPublisher.getChain
  *    relies on at publish time, so a typo'd id would otherwise only surface
@@ -83,6 +84,17 @@ describe('RAW_CHAIN_CONFIGS — chains without a v2.12 deployment', () => {
     ['Ink', 57073n],
   ])('does not configure %s (%s)', (_name, id) => {
     expect(RAW_CHAIN_CONFIGS.find(c => c.id === id)).toBeUndefined();
+  });
+});
+
+describe('RAW_CHAIN_CONFIGS — retired chains', () => {
+  // Ronin shut down on 2026-12-21; an intent published from or to it could never be filled.
+  it('does not configure Ronin (2020)', () => {
+    expect(RAW_CHAIN_CONFIGS.find(c => c.id === 2020n)).toBeUndefined();
+  });
+
+  it.each(['2020', 'ronin'])('resolveChain(%j) throws', nameOrId => {
+    expect(() => buildChainsService().resolveChain(nameOrId)).toThrow(/2020|ronin/);
   });
 });
 
